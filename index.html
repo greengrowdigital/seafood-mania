@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Seafood Mania — Boils · Brunch · Beats · Oceanside, NY</title>
+<meta name="description" content="Customizable seafood boils, all-you-can-eat Fridays, weekly DJ nights, $2 Tuesdays, and a serious raw bar. 234 Merrick Rd, Oceanside, NY. Open from 4pm."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,30..150,0..1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1820'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='central' font-family='Bebas Neue, Impact, sans-serif' font-size='34' fill='%23ff5e4f' font-weight='700'%3ESM%3C/text%3E%3C/svg%3E"/>
+<style>
+:root{
+  --bg:#0a1820;
+  --bg-2:#112832;
+  --bg-3:#1a3a45;
+  --line:#1f3e4a;
+  --line-2:rgba(247,238,216,.10);
+  --paper:#f7eed8;
+  --paper-2:#ede0c2;
+  --chrome:#e8e0c8;
+  --mute:#8a9aa5;
+  --coral:#ff5e4f;
+  --coral-deep:#c4392c;
+  --aqua:#2dd4bf;
+  --gold:#d9a441;
+  --ink:#0a1820;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--chrome);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(255,94,79,.12), transparent 60%),
+    radial-gradient(900px 500px at 92% 110%, rgba(45,212,191,.08), transparent 60%),
+    var(--bg);
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+@media (max-width:680px){.wrap{padding:0 22px}}
+
+/* grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;backdrop-filter:blur(14px);background:rgba(10,24,32,.75);border-bottom:1px solid var(--line);transition:padding .3s,background .3s}
+.nav.scrolled{padding:12px 0;background:rgba(10,24,32,.94)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--paper)}
+.brand-mark{width:44px;height:44px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-family:'Bebas Neue',Impact,sans-serif;font-size:18px;letter-spacing:.04em;color:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 0 1px var(--bg-2),0 8px 24px -8px var(--coral)}
+.brand-text{display:flex;flex-direction:column;line-height:.92;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em}
+.brand-text .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:500;font-size:.72em;display:block;line-height:.85;margin-top:1px;letter-spacing:0}
+.brand-text small{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--mute);letter-spacing:.16em;margin-top:3px;text-transform:uppercase}
+
+.nav-links{display:flex;gap:30px;align-items:center;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.12em}
+.nav-links a{position:relative;padding:6px 0;color:var(--chrome);transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--paper)}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--coral);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+
+.nav-side{display:flex;align-items:center;gap:14px}
+.lang-toggle{display:flex;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:3px;position:relative;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.12em}
+.lang-toggle button{padding:6px 12px;border-radius:999px;color:var(--mute);transition:color .3s;position:relative;z-index:2}
+.lang-toggle button.active{color:var(--bg)}
+.lang-toggle::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--coral);border-radius:999px;transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:1}
+.lang-toggle.es::before{transform:translateX(100%)}
+
+.nav-cta,.nav-links a.nav-cta{background:var(--coral);color:var(--bg) !important;padding:11px 18px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all .3s}
+.nav-cta:hover{background:var(--paper);transform:translateY(-1px)}
+.nav-cta::after{display:none !important}
+
+.nav-toggle{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);align-items:center;justify-content:center}
+.nav-toggle span{display:block;width:18px;height:1.5px;background:var(--paper);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--paper)}
+.nav-toggle span::before{top:-5px}
+.nav-toggle span::after{top:5px}
+@media (max-width:1100px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line);align-items:flex-start}.nav-links.open{display:flex}.nav-toggle{display:inline-flex}}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;padding:140px 0 80px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 70% 30%, rgba(255,94,79,.16),transparent 60%),radial-gradient(600px 400px at 20% 70%, rgba(45,212,191,.08),transparent 60%);z-index:1}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%, var(--bg) 95%);z-index:2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.32;filter:saturate(.85) contrast(1.08)}
+
+/* steam bubbles */
+.bubbles{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.bubble{position:absolute;bottom:-40px;background:rgba(247,238,216,.08);border:1px solid rgba(247,238,216,.16);border-radius:50%;animation:floatUp 15s linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-110vh) translateX(40px);opacity:0}}
+
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+@media (max-width:1024px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--coral);text-transform:uppercase;padding:6px 0}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--coral);border-radius:50%;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+
+.hero h1{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(64px,13vw,220px);line-height:.82;letter-spacing:.005em;color:var(--paper);margin-top:24px}
+.hero h1 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;letter-spacing:-.025em;font-size:.78em;display:inline-block;line-height:.82;vertical-align:baseline}
+.hero h1 .ko{display:inline-block;background:var(--coral);color:var(--bg);padding:.02em .18em;line-height:.95;transform:rotate(-1deg);font-size:.92em}
+.hero h1 .sm{display:block;font-family:'Bebas Neue',sans-serif;font-size:.28em;color:var(--chrome);letter-spacing:.14em;line-height:1.25;margin-top:18px;opacity:.85}
+.hero h1 .sm strong{color:var(--paper);font-weight:400}
+
+.hero-sub{font-family:'Fraunces',serif;font-size:clamp(18px,1.6vw,22px);color:var(--chrome);line-height:1.5;margin-top:32px;max-width:560px;opacity:.85}
+.hero-sub strong{color:var(--paper);font-weight:600}
+
+.hero-meta{display:flex;flex-wrap:wrap;gap:32px;margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
+.meta{display:flex;flex-direction:column;gap:4px}
+.meta .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.meta .v{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--paper);letter-spacing:.04em}
+.meta .v.live::before{content:"●";color:var(--coral);margin-right:8px;font-size:14px;animation:pulse 1.8s infinite}
+.meta .v.aqua{color:var(--aqua)}
+
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:15px;transition:all .35s cubic-bezier(.2,.7,.2,1);position:relative;overflow:hidden}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--coral);color:var(--bg)}
+.btn-primary:hover{background:var(--paper);transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(255,94,79,.5)}
+.btn-line{border:1.5px solid var(--chrome);color:var(--chrome)}
+.btn-line:hover{background:var(--chrome);color:var(--bg);transform:translateY(-1px)}
+.btn-aqua{background:var(--aqua);color:var(--bg)}
+.btn-aqua:hover{background:var(--paper)}
+
+/* hero stack */
+.hero-stack{position:relative;aspect-ratio:4/5;max-width:480px;margin-left:auto}
+.hero-stack-img{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.hero-stack-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 12s ease}
+.hero-stack:hover .hero-stack-img img{transform:scale(1.15)}
+.hero-stack-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%, rgba(10,24,32,.65));pointer-events:none}
+
+.hero-stack-tag{position:absolute;bottom:24px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:end;z-index:2}
+.hero-stack-tag .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--coral);text-transform:uppercase}
+.hero-stack-tag .v{font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:.95;color:var(--paper);letter-spacing:.02em;margin-top:6px}
+.hero-stack-tag .price{font-family:'Fraunces',serif;font-style:italic;font-size:26px;color:var(--gold)}
+
+.hero-badge{position:absolute;top:-14px;right:-14px;width:120px;height:120px;border-radius:50%;background:var(--coral);color:var(--bg);display:grid;place-items:center;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.08em;line-height:1.05;animation:spin 22s linear infinite;box-shadow:0 12px 30px -10px rgba(255,94,79,.6)}
+.hero-badge span{font-family:'Fraunces',serif;font-style:italic;font-size:1.9em;line-height:1;display:block;margin-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* MARQUEE */
+.marquee{position:relative;background:var(--coral);color:var(--bg);padding:18px 0;overflow:hidden;border-top:1px solid var(--coral-deep);border-bottom:1px solid var(--coral-deep)}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;animation:marqueeScroll 28s linear infinite}
+.marquee-track span{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.14em;display:flex;align-items:center;gap:48px}
+.marquee-track i{color:var(--paper);font-style:normal}
+@keyframes marqueeScroll{to{transform:translateX(-50%)}}
+
+/* SECTION */
+section{padding:130px 0;position:relative;z-index:2}
+@media (max-width:680px){section{padding:80px 0}}
+
+.s-head{display:grid;grid-template-columns:1.3fr 1.7fr;gap:60px;align-items:end;margin-bottom:64px}
+@media (max-width:900px){.s-head{grid-template-columns:1fr;gap:24px}}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6.5vw,108px);line-height:.86;letter-spacing:.005em;color:var(--paper)}
+.s-title .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;letter-spacing:-.02em;font-size:.95em}
+.s-lede{font-family:'Fraunces',serif;font-size:21px;line-height:1.5;color:var(--chrome);opacity:.85}
+
+/* BOILS */
+.boils{}
+.boils-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+@media (max-width:1100px){.boils-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.boils-grid{grid-template-columns:1fr}}
+
+.boil{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s,border-color .5s}
+.boil:hover{transform:translateY(-6px);border-color:var(--coral)}
+.boil-img{aspect-ratio:5/4;overflow:hidden;position:relative}
+.boil-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease}
+.boil:hover .boil-img img{transform:scale(1.08)}
+.boil-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,24,32,.85));pointer-events:none}
+.boil-tag{position:absolute;top:18px;left:18px;background:var(--coral);color:var(--bg);padding:5px 12px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.1em;font-size:11px;z-index:2}
+.boil-tag.gold{background:var(--gold)}
+.boil-tag.aqua{background:var(--aqua)}
+.boil-body{padding:28px 26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.boil-name{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:.95;letter-spacing:.04em;color:var(--paper)}
+.boil-name .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.boil-desc{font-size:14.5px;line-height:1.55;color:var(--chrome);opacity:.85}
+.boil-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.boil-price{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--coral);letter-spacing:.04em}
+.boil-cta{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.1em;color:var(--paper);display:inline-flex;align-items:center;gap:6px;transition:gap .3s}
+.boil:hover .boil-cta{gap:12px}
+
+/* spice level row */
+.spice-band{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed var(--line);margin-top:14px}
+.spice-band .lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.spice-band .levels{display:flex;gap:6px}
+.spice-band .lvl{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:13px}
+.spice-band .lvl.mild{color:var(--aqua)}
+.spice-band .lvl.med{color:var(--gold)}
+.spice-band .lvl.hot{color:var(--coral)}
+
+/* AYCE BAND */
+.ayce{padding:110px 0;background:var(--paper);color:var(--ink);position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ayce::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 80% 50%,rgba(255,94,79,.12),transparent 60%);pointer-events:none}
+.ayce .wrap{position:relative}
+.ayce-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+@media (max-width:960px){.ayce-grid{grid-template-columns:1fr;gap:40px}}
+.ayce-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--coral-deep);text-transform:uppercase}
+.ayce h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7vw,128px);line-height:.86;color:var(--ink);margin-top:18px;letter-spacing:.005em}
+.ayce h2 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral-deep);font-weight:400}
+.ayce p{font-family:'Fraunces',serif;font-size:21px;line-height:1.5;color:var(--ink);opacity:.85;margin-top:24px;max-width:540px}
+
+.ayce-tiers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+@media (max-width:560px){.ayce-tiers{grid-template-columns:1fr}}
+.tier{background:var(--paper-2);border:1px solid rgba(10,24,32,.15);border-radius:16px;padding:24px;position:relative;transition:transform .4s,border-color .4s}
+.tier:hover{transform:translateY(-4px);border-color:var(--coral)}
+.tier-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--coral-deep);text-transform:uppercase}
+.tier h3{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--ink);letter-spacing:.04em;margin-top:8px;line-height:1}
+.tier .price{font-family:'Fraunces',serif;font-size:42px;color:var(--coral-deep);font-style:italic;line-height:1;margin-top:14px;font-weight:600}
+.tier ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink);opacity:.8}
+.tier ul li{display:flex;gap:8px;align-items:center}
+.tier ul li::before{content:"●";color:var(--coral);font-size:9px}
+.tier.gold{background:var(--ink);color:var(--paper)}
+.tier.gold h3,.tier.gold .tier-tag{color:var(--paper)}
+.tier.gold .price{color:var(--gold)}
+.tier.gold ul{color:var(--paper);opacity:.85}
+.tier.gold ul li::before{color:var(--gold)}
+
+.ayce-art{aspect-ratio:5/6;border-radius:20px;overflow:hidden;border:1px solid rgba(10,24,32,.15);position:relative;box-shadow:0 30px 60px -20px rgba(10,24,32,.4)}
+.ayce-art img{width:100%;height:100%;object-fit:cover}
+.ayce-art-tag{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(10,24,32,.7);backdrop-filter:blur(8px);padding:14px 18px;border-radius:14px;display:flex;justify-content:space-between;align-items:end;color:var(--paper)}
+.ayce-art-tag .k{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--coral);letter-spacing:.14em;text-transform:uppercase}
+.ayce-art-tag .v{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;margin-top:2px}
+
+/* EVENTS STRIP */
+.evt{padding:120px 0;position:relative;z-index:2}
+.evt-head{margin-bottom:48px}
+.evt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:1100px){.evt-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.evt-grid{grid-template-columns:1fr}}
+
+.evt-card{position:relative;background:var(--bg-2);border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;transition:transform .5s,border-color .5s;cursor:pointer}
+.evt-card:hover{transform:translateY(-6px);border-color:var(--coral)}
+.evt-img{position:absolute;inset:0;z-index:0;overflow:hidden}
+.evt-img img{width:100%;height:100%;object-fit:cover;opacity:.4;transition:opacity .5s,transform .8s}
+.evt-card:hover .evt-img img{opacity:.7;transform:scale(1.06)}
+.evt-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,32,.3) 0%,rgba(10,24,32,.95) 70%)}
+.evt-day{position:absolute;top:18px;left:18px;z-index:2;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.16em;color:var(--coral);padding:5px 12px;border:1px solid var(--coral);border-radius:999px;background:rgba(10,24,32,.5);backdrop-filter:blur(4px)}
+.evt-day.aqua{color:var(--aqua);border-color:var(--aqua)}
+.evt-day.gold{color:var(--gold);border-color:var(--gold)}
+.evt-name{position:relative;z-index:2;font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:.95;color:var(--paper);letter-spacing:.02em}
+.evt-name .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.evt-tag{position:relative;z-index:2;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--chrome);text-transform:uppercase;margin-top:10px;opacity:.85}
+.evt-time{position:relative;z-index:2;margin-top:14px;display:flex;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.12em}
+
+/* STORY */
+.story{padding:120px 0;background:var(--bg-2);position:relative;overflow:hidden}
+.story::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 20% 30%,rgba(255,94,79,.1),transparent 60%),radial-gradient(700px 400px at 90% 80%,rgba(45,212,191,.08),transparent 60%);pointer-events:none}
+.story .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+@media (max-width:960px){.story .wrap{grid-template-columns:1fr;gap:48px}}
+.story-img{aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.story-img img{width:100%;height:100%;object-fit:cover}
+.story-eyebrow{font-family:'JetBrains Mono',monospace;letter-spacing:.22em;color:var(--coral);font-size:11px;text-transform:uppercase}
+.story h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,80px);line-height:.92;color:var(--paper);margin-top:18px}
+.story h2 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.story p{font-family:'Fraunces',serif;font-size:21px;line-height:1.55;color:var(--chrome);margin-top:24px;opacity:.85}
+
+/* REVIEWS */
+.reviews{padding:130px 0}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media (max-width:960px){.reviews-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.reviews-grid{grid-template-columns:1fr}}
+.review{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;gap:16px;transition:border-color .4s,transform .4s;position:relative}
+.review:hover{transform:translateY(-4px);border-color:var(--coral)}
+.review-stars{color:var(--coral);font-size:16px;letter-spacing:.15em}
+.review-quote{font-family:'Fraunces',serif;font-size:17px;line-height:1.55;color:var(--paper)}
+.review-foot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--bg-3);color:var(--coral);display:grid;place-items:center;font-family:'Bebas Neue',sans-serif;font-size:16px;border:1px solid var(--line)}
+.review-meta{display:flex;flex-direction:column}
+.review-name{font-weight:600;font-size:13.5px;color:var(--paper)}
+.review-when{font-size:11.5px;color:var(--mute);font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
+
+/* LOCATION PREVIEW */
+.loc-prev{padding:120px 0;border-top:1px solid var(--line);background:var(--bg-2)}
+.loc-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+@media (max-width:960px){.loc-grid{grid-template-columns:1fr}}
+.loc-info h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,80px);line-height:.92;color:var(--paper)}
+.loc-info h2 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.loc-info p{font-family:'Fraunces',serif;font-size:20px;color:var(--chrome);margin-top:18px;opacity:.85;line-height:1.5}
+.loc-card{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:18px}
+.loc-card-row{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.loc-card-row:last-of-type{border-bottom:none}
+.loc-icon{width:44px;height:44px;border-radius:14px;background:rgba(255,94,79,.12);color:var(--coral);display:grid;place-items:center;flex-shrink:0}
+.loc-icon svg{width:20px;height:20px}
+.loc-row-info{flex:1}
+.loc-row-info .k{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mute);letter-spacing:.16em;text-transform:uppercase}
+.loc-row-info .v{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--paper);letter-spacing:.04em;margin-top:2px}
+
+/* CTA BAND */
+.cta-band{padding:80px 0;background:var(--coral);color:var(--bg);position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 90% 50%,rgba(10,24,32,.2),transparent 60%);pointer-events:none}
+.cta-band .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cta-band h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,72px);line-height:.92;max-width:760px}
+.cta-band h3 .ed{font-family:'Fraunces',serif;font-style:italic;font-weight:400}
+.cta-band .btn{background:var(--bg);color:var(--paper);font-size:16px;padding:18px 30px}
+.cta-band .btn:hover{background:var(--paper);color:var(--bg)}
+
+/* FOOTER */
+footer{background:#04101a;color:var(--chrome);padding:80px 0 36px;border-top:1px solid var(--line);position:relative;z-index:2}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:50px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--paper);letter-spacing:.04em;line-height:.92}
+.foot-brand .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;display:block;font-size:.7em;line-height:.9;margin-top:2px}
+.foot-brand small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.foot-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--coral);margin-bottom:18px;text-transform:uppercase}
+.foot-h{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.14em;margin-bottom:18px;color:var(--coral)}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+footer ul a{font-size:14px;color:var(--mute);transition:color .25s}
+footer ul a:hover{color:var(--chrome)}
+.foot-bottom{padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.foot-bottom small{font-size:11.5px;color:var(--mute);font-family:'JetBrains Mono',monospace}
+.foot-soc{display:flex;gap:10px}
+.foot-soc a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .3s}
+.foot-soc a:hover{background:var(--coral);border-color:var(--coral);color:var(--bg)}
+.foot-soc svg{width:16px;height:16px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.stagger > *{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.stagger.in > *{opacity:1;transform:translateY(0)}
+.stagger.in > *:nth-child(2){transition-delay:.07s}
+.stagger.in > *:nth-child(3){transition-delay:.14s}
+.stagger.in > *:nth-child(4){transition-delay:.21s}
+.stagger.in > *:nth-child(5){transition-delay:.28s}
+.stagger.in > *:nth-child(6){transition-delay:.35s}
+
+.scroll-prog{position:fixed;top:0;left:0;height:2px;background:var(--coral);width:0;z-index:60;transition:width .1s}
+
+@media (max-width:680px){
+  .hero{padding-top:110px}
+  .hero-stack{max-width:none;margin:0 auto}
+  .hero-badge{width:96px;height:96px;font-size:11px}
+  .hero-badge span{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-prog" id="prog"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-row">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">SM</span>
+      <span class="brand-text">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active" data-en="Home" data-es="Inicio">Home</a>
+      <a href="menu.html" data-en="Menu" data-es="Menú">Menu</a>
+      <a href="boil-builder.html" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</a>
+      <a href="events.html" data-en="Events" data-es="Eventos">Events</a>
+      <a href="contact.html" data-en="Visit" data-es="Visita">Visit</a>
+    </div>
+    <div class="nav-side">
+      <div class="lang-toggle" id="lang">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="es">ES</button>
+      </div>
+      <a href="contact.html" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+        <span data-en="Reserve" data-es="Reservar">Reserve</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=2000&q=85" alt=""/>
+  </div>
+  <div class="bubbles" id="bubbles"></div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal" data-en="Oceanside, NY · Open from 4pm" data-es="Oceanside, NY · Abrimos a las 4pm">Oceanside, NY · Open from 4pm</span>
+      <h1 class="reveal">
+        <span data-en="Boils." data-es="Boils.">Boils.</span><br>
+        <span class="ed" data-en="Brunch." data-es="Brunch.">Brunch.</span><br>
+        <span class="ko" data-en="Beats." data-es="Beats.">Beats.</span>
+        <span class="sm" data-en="Customizable seafood boils · All-you-can-eat Fridays · Weekly DJ nights" data-es="Boils de mariscos personalizables · All-you-can-eat los viernes · DJs cada semana">Customizable seafood boils · All-you-can-eat Fridays · Weekly DJ nights</span>
+      </h1>
+      <p class="hero-sub reveal"
+         data-en="One pot, your spice level, your seafood. We boil snow crab, lobster tail, shrimp, mussels and corn to order — with three house sauces and a dining room that turns into the block's loudest night out after 9pm."
+         data-es="Una olla, tu nivel de picante, tus mariscos. Cocemos snow crab, cola de langosta, camarón, mejillones y elote a la orden — con tres salsas de la casa y un salón que se vuelve la mejor noche del barrio después de las 9.">One pot, your spice level, your seafood. We boil snow crab, lobster tail, shrimp, mussels and corn to order — with three house sauces and a dining room that turns into the block's loudest night out after 9pm.</p>
+
+      <div class="hero-meta reveal">
+        <div class="meta">
+          <span class="k" data-en="Tonight" data-es="Esta noche">Tonight</span>
+          <span class="v live" data-en="Open · 4pm – late" data-es="Abierto · 4pm – tarde">Open · 4pm – late</span>
+        </div>
+        <div class="meta">
+          <span class="k" data-en="Tomorrow" data-es="Mañana">Tomorrow</span>
+          <span class="v aqua">Island Thursday · DJ Silk</span>
+        </div>
+        <div class="meta">
+          <span class="k" data-en="Friday" data-es="Viernes">Friday</span>
+          <span class="v" data-en="AYCE Boil · $80" data-es="AYCE Boil · $80">AYCE Boil · $80</span>
+        </div>
+      </div>
+
+      <div class="hero-cta reveal">
+        <a href="boil-builder.html" class="btn btn-primary"><span data-en="Build a boil" data-es="Arma tu boil">Build a boil</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a href="contact.html" class="btn btn-line" data-en="Reserve a table" data-es="Reserva mesa">Reserve a table</a>
+      </div>
+    </div>
+
+    <div class="hero-stack reveal">
+      <div class="hero-stack-img">
+        <img src="https://images.unsplash.com/photo-1606851094291-6efae152bb87?auto=format&fit=crop&w=900&q=85" alt="Big Boi seafood boil"/>
+      </div>
+      <div class="hero-stack-tag">
+        <div>
+          <div class="k">SIGNATURE</div>
+          <div class="v">The Big Boi</div>
+        </div>
+        <div class="price">$120</div>
+      </div>
+      <div class="hero-badge">
+        <div><span>$28</span><div data-en="TUE · THU" data-es="MAR · JUE">TUE · THU</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>SIGNATURE BOILS <i>★</i></span>
+    <span>ALL YOU CAN EAT FRIDAYS <i>★</i></span>
+    <span>RAW BAR <i>★</i></span>
+    <span>$2 TUESDAYS <i>★</i></span>
+    <span>LIVE DJS <i>★</i></span>
+    <span>BOGO 50% OFF FRI · SAT <i>★</i></span>
+    <span>OCEANSIDE NY <i>★</i></span>
+    <span>SIGNATURE BOILS <i>★</i></span>
+    <span>ALL YOU CAN EAT FRIDAYS <i>★</i></span>
+    <span>RAW BAR <i>★</i></span>
+    <span>$2 TUESDAYS <i>★</i></span>
+    <span>LIVE DJS <i>★</i></span>
+    <span>BOGO 50% OFF FRI · SAT <i>★</i></span>
+    <span>OCEANSIDE NY <i>★</i></span>
+  </div>
+</div>
+
+<!-- SIGNATURE BOILS -->
+<section class="boils">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="reveal">
+        <span class="eyebrow" data-en="Signature Boils" data-es="Boils Insignia">Signature Boils</span>
+        <h2 class="s-title"><span data-en="Three pots." data-es="Tres ollas.">Three pots.</span><br><span class="ed" data-en="One obsession." data-es="Una obsesión.">One obsession.</span></h2>
+      </div>
+      <p class="s-lede reveal"
+         data-en="Pick your spice — mild, medium, or hot — and we'll boil it to order with corn, potato, and one of our three house sauces. Add a sausage. Add the egg. Add the ramen."
+         data-es="Elige tu picante — mild, medium o hot — y lo cocemos a la orden con elote, papa, y una de nuestras tres salsas de casa. Súmale chorizo. Súmale huevo. Súmale ramen.">Pick your spice — mild, medium, or hot — and we'll boil it to order with corn, potato, and one of our three house sauces. Add a sausage. Add the egg. Add the ramen.</p>
+    </div>
+
+    <div class="boils-grid stagger">
+      <article class="boil">
+        <div class="boil-img">
+          <span class="boil-tag">SIGNATURE</span>
+          <img src="https://images.unsplash.com/photo-1606851094291-6efae152bb87?auto=format&fit=crop&w=900&q=85" alt="Big Boi boil"/>
+        </div>
+        <div class="boil-body">
+          <h3 class="boil-name"><span data-en="The" data-es="El">The</span> <span class="ed" data-en="Big Boi." data-es="Big Boi.">Big Boi.</span></h3>
+          <p class="boil-desc" data-en="1lb snow crab legs · lobster tail · 1lb shrimp · 1lb mussels · potato · corn. Made for two, eaten by one. Often." data-es="1lb de snow crab · cola de langosta · 1lb de camarón · 1lb de mejillones · papa · elote. Pensado para dos, lo come uno. Seguido.">1lb snow crab legs · lobster tail · 1lb shrimp · 1lb mussels · potato · corn. Made for two, eaten by one. Often.</p>
+          <div class="spice-band">
+            <span class="lab" data-en="Spice" data-es="Picante">Spice</span>
+            <div class="levels"><span class="lvl mild" title="Mild">●</span><span class="lvl med" title="Medium">●</span><span class="lvl hot" title="Hot">●</span></div>
+          </div>
+          <div class="boil-foot">
+            <span class="boil-price">$120</span>
+            <a href="boil-builder.html" class="boil-cta" data-en="Order →" data-es="Ordenar →">Order →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="boil">
+        <div class="boil-img">
+          <span class="boil-tag gold">FAN FAV</span>
+          <img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=900&q=85" alt="Cajun Mania"/>
+        </div>
+        <div class="boil-body">
+          <h3 class="boil-name"><span data-en="Cajun" data-es="Cajun">Cajun</span> <span class="ed">Mania.</span></h3>
+          <p class="boil-desc" data-en="1 snow crab cluster · shrimp · mussels · potato · corn. The starter boil — pick medium and you'll get the picture." data-es="1 cluster de snow crab · camarón · mejillones · papa · elote. El boil de entrada — elige medium y entiendes el cuento.">1 snow crab cluster · shrimp · mussels · potato · corn. The starter boil — pick medium and you'll get the picture.</p>
+          <div class="spice-band">
+            <span class="lab" data-en="Spice" data-es="Picante">Spice</span>
+            <div class="levels"><span class="lvl mild">●</span><span class="lvl med">●</span><span class="lvl hot">●</span></div>
+          </div>
+          <div class="boil-foot">
+            <span class="boil-price">$50</span>
+            <a href="boil-builder.html" class="boil-cta" data-en="Order →" data-es="Ordenar →">Order →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="boil">
+        <div class="boil-img">
+          <span class="boil-tag aqua">NEW</span>
+          <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=900&q=85" alt="Mania Mega Boil"/>
+        </div>
+        <div class="boil-body">
+          <h3 class="boil-name"><span data-en="Mania" data-es="Mania">Mania</span> <span class="ed" data-en="Mega Boil." data-es="Mega Boil.">Mega Boil.</span></h3>
+          <p class="boil-desc" data-en="8oz lobster tail · 1lb shrimp · ½lb snow crab legs. The split between Big Boi and Cajun Mania. The smart pick." data-es="8oz cola de langosta · 1lb camarón · ½lb snow crab. El punto medio entre Big Boi y Cajun. La elección inteligente.">8oz lobster tail · 1lb shrimp · ½lb snow crab legs. The split between Big Boi and Cajun Mania. The smart pick.</p>
+          <div class="spice-band">
+            <span class="lab" data-en="Spice" data-es="Picante">Spice</span>
+            <div class="levels"><span class="lvl mild">●</span><span class="lvl med">●</span><span class="lvl hot">●</span></div>
+          </div>
+          <div class="boil-foot">
+            <span class="boil-price">$74</span>
+            <a href="boil-builder.html" class="boil-cta" data-en="Order →" data-es="Ordenar →">Order →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="reveal" style="margin-top:48px;text-align:center">
+      <a href="menu.html" class="btn btn-line"><span data-en="See full menu" data-es="Menú completo">See full menu</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- AYCE -->
+<section class="ayce">
+  <div class="wrap ayce-grid">
+    <div>
+      <span class="ayce-eyebrow reveal" data-en="All you can eat" data-es="All you can eat">All you can eat</span>
+      <h2 class="reveal"><span data-en="Friday is" data-es="El viernes es">Friday is</span><br><span class="ed" data-en="bottomless." data-es="sin fondo.">bottomless.</span></h2>
+      <p class="reveal" data-en="Open seafood buffet from 5pm. Snow crab, shrimp, mussels, corn, sausage, potato — refilled as long as you sit. Add the lobster tail tier and you're at the next level entirely." data-es="Buffet de mariscos abierto desde las 5pm. Snow crab, camarón, mejillones, elote, chorizo, papa — refill mientras estés sentado. Súmate al tier de cola de langosta y entras a otro nivel.">Open seafood buffet from 5pm. Snow crab, shrimp, mussels, corn, sausage, potato — refilled as long as you sit. Add the lobster tail tier and you're at the next level entirely.</p>
+
+      <div class="ayce-tiers reveal">
+        <div class="tier">
+          <span class="tier-tag">SEAFOOD BUFFET</span>
+          <h3 data-en="Standard" data-es="Estándar">Standard</h3>
+          <div class="price">$80<span style="font-size:.4em;color:var(--mute);font-style:normal;letter-spacing:.04em" data-en=" / adult" data-es=" / adulto"> / adult</span></div>
+          <ul>
+            <li data-en="Snow crab, shrimp, mussels" data-es="Snow crab, camarón, mejillones">Snow crab, shrimp, mussels</li>
+            <li data-en="Sides, sauces, corn, potato" data-es="Sides, salsas, elote, papa">Sides, sauces, corn, potato</li>
+            <li data-en="Kids 8–11 · $30" data-es="Niños 8–11 · $30">Kids 8–11 · $30</li>
+            <li data-en="Kids 3–7 · $15" data-es="Niños 3–7 · $15">Kids 3–7 · $15</li>
+          </ul>
+        </div>
+        <div class="tier gold">
+          <span class="tier-tag" style="color:var(--gold)">WITH LOBSTER TAIL</span>
+          <h3 data-en="Premium" data-es="Premium">Premium</h3>
+          <div class="price">$120<span style="font-size:.4em;color:var(--mute);font-style:normal;letter-spacing:.04em" data-en=" / adult" data-es=" / adulto"> / adult</span></div>
+          <ul>
+            <li data-en="Everything in Standard" data-es="Todo lo del Estándar">Everything in Standard</li>
+            <li data-en="Unlimited lobster tails" data-es="Cola de langosta ilimitada">Unlimited lobster tails</li>
+            <li data-en="Premium sauces included" data-es="Salsas premium incluidas">Premium sauces included</li>
+            <li data-en="Reservations recommended" data-es="Reserva recomendada">Reservations recommended</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap" class="reveal">
+        <a href="contact.html" class="btn btn-primary" style="background:var(--coral-deep);color:var(--paper)"><span data-en="Reserve Friday" data-es="Reservar viernes">Reserve Friday</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="ayce-art reveal">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85" alt="All you can eat seafood"/>
+      <div class="ayce-art-tag">
+        <div>
+          <div class="k">FRIDAYS · 5PM</div>
+          <div class="v" data-en="No reservations after 7pm" data-es="Sin reservas después de 7pm">No reservations after 7pm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS STRIP -->
+<section class="evt">
+  <div class="wrap">
+    <div class="s-head evt-head">
+      <div class="reveal">
+        <span class="eyebrow" data-en="Weekly Lineup" data-es="Calendario Semanal">Weekly Lineup</span>
+        <h2 class="s-title"><span data-en="The" data-es="El">The</span> <span class="ed" data-en="week." data-es="lineup.">week.</span></h2>
+      </div>
+      <p class="s-lede reveal" data-en="A different night, every night. Bring the crew Tuesday for $2 tacos, come back Wednesday for R&B Jazz, and let Friday do what Friday does." data-es="Una noche diferente, cada noche. Trae a la banda el martes por tacos a $2, regresa el miércoles por R&B Jazz, y deja que el viernes haga lo suyo.">A different night, every night. Bring the crew Tuesday for $2 tacos, come back Wednesday for R&B Jazz, and let Friday do what Friday does.</p>
+    </div>
+
+    <div class="evt-grid stagger">
+      <article class="evt-card">
+        <div class="evt-img"><img src="https://images.unsplash.com/photo-1551751299-1b51cab2694c?auto=format&fit=crop&w=600&q=85" alt="$2 Tuesday"/></div>
+        <span class="evt-day">TUE</span>
+        <h3 class="evt-name"><span data-en="$2" data-es="$2">$2</span> <span class="ed" data-en="Throwback." data-es="Throwback.">Throwback.</span></h3>
+        <p class="evt-tag" data-en="$2 Mini Tacos · $2 Margaritas · DJ Chris Dollar" data-es="$2 Mini Tacos · $2 Margaritas · DJ Chris Dollar">$2 Mini Tacos · $2 Margaritas · DJ Chris Dollar</p>
+        <div class="evt-time">5–7PM · DINE IN</div>
+      </article>
+
+      <article class="evt-card">
+        <div class="evt-img"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=600&q=85" alt="Mid-Week Mania"/></div>
+        <span class="evt-day aqua">WED</span>
+        <h3 class="evt-name"><span data-en="Mid-Week" data-es="Mid-Week">Mid-Week</span> <span class="ed">Mania.</span></h3>
+        <p class="evt-tag" data-en="All-Day Happy Hour · $1 Wings · $5 Martinis · R&B Jazz" data-es="Happy Hour Todo el Día · $1 Wings · $5 Martinis · R&B Jazz">All-Day Happy Hour · $1 Wings · $5 Martinis · R&B Jazz</p>
+        <div class="evt-time">OPEN – CLOSE</div>
+      </article>
+
+      <article class="evt-card">
+        <div class="evt-img"><img src="https://images.unsplash.com/photo-1571805529673-0f56b922b359?auto=format&fit=crop&w=600&q=85" alt="Island Thursdays"/></div>
+        <span class="evt-day gold">THU</span>
+        <h3 class="evt-name"><span data-en="Island" data-es="Island">Island</span> <span class="ed" data-en="Thursdays." data-es="Thursdays.">Thursdays.</span></h3>
+        <p class="evt-tag" data-en="DJ Silk · Tropical drinks · Reggae & Soca" data-es="DJ Silk · Cocteles tropicales · Reggae y Soca">DJ Silk · Tropical drinks · Reggae &amp; Soca</p>
+        <div class="evt-time">8PM – LATE</div>
+      </article>
+
+      <article class="evt-card">
+        <div class="evt-img"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=85" alt="Weekend BOGO"/></div>
+        <span class="evt-day">FRI · SAT</span>
+        <h3 class="evt-name"><span data-en="BOGO" data-es="BOGO">BOGO</span> <span class="ed" data-en="Weekend." data-es="Weekend.">Weekend.</span></h3>
+        <p class="evt-tag" data-en="Buy 1lb crab, get 1/2 off shrimp/mussels · DJ all night" data-es="Compra 1lb crab, lleva ½ camarón/mejillones · DJ toda la noche">Buy 1lb crab, get 1/2 off shrimp/mussels · DJ all night</p>
+        <div class="evt-time">DINE IN ONLY</div>
+      </article>
+    </div>
+
+    <div class="reveal" style="margin-top:48px;text-align:center">
+      <a href="events.html" class="btn btn-line"><span data-en="See full calendar" data-es="Calendario completo">See full calendar</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="wrap">
+    <div class="story-img reveal">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=85" alt="The kitchen"/>
+    </div>
+    <div>
+      <span class="story-eyebrow reveal" data-en="The Story" data-es="La Historia">The Story</span>
+      <h2 class="reveal"><span data-en="A boil spot built" data-es="Un boil spot hecho">A boil spot built</span> <span class="ed" data-en="for the block." data-es="para el barrio.">for the block.</span></h2>
+      <p class="reveal" data-en="Seafood Mania opened on Merrick Road with two pots, three sauces, and a playlist. Five years later, it's the loudest table in Oceanside — and the only one where the lobster is still hand-pulled, the brunch is still served family-style, and the DJ booth is still in the dining room." data-es="Seafood Mania abrió en Merrick Road con dos ollas, tres salsas, y una playlist. Cinco años después es la mesa más ruidosa de Oceanside — y la única donde la langosta aún se saca a mano, el brunch sigue siendo familiar, y el DJ booth está en el salón.">Seafood Mania opened on Merrick Road with two pots, three sauces, and a playlist. Five years later, it's the loudest table in Oceanside — and the only one where the lobster is still hand-pulled, the brunch is still served family-style, and the DJ booth is still in the dining room.</p>
+      <p class="reveal" data-en="20% gratuity is added to every check. 90-minute seating because the table behind you wants in too. Reservations for parties of 4 or more." data-es="20% de propina se agrega a cada cuenta. 90 minutos de mesa porque la siguiente reservación quiere entrar. Reservas para grupos de 4+.">20% gratuity is added to every check. 90-minute seating because the table behind you wants in too. Reservations for parties of 4 or more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="reveal">
+        <span class="eyebrow" data-en="Word of Mouth" data-es="Lo que dicen">Word of Mouth</span>
+        <h2 class="s-title"><span data-en="What" data-es="Lo que">What</span> <span class="ed" data-en="the block says." data-es="dice el barrio.">the block says.</span></h2>
+      </div>
+      <p class="s-lede reveal" data-en="247 reviews on Google. Same kitchen since '21. The hot sauce will not be apologized for." data-es="247 reseñas en Google. Misma cocina desde el '21. La salsa picante no pide disculpas.">247 reviews on Google. Same kitchen since '21. The hot sauce will not be apologized for.</p>
+    </div>
+
+    <div class="reviews-grid stagger">
+      <article class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote" data-en="Big Boi for the table, three sauces, all-around the right call. The mussels were unreal and the corn was somehow the highlight." data-es="Big Boi para la mesa, las tres salsas, decisión perfecta. Los mejillones brutales y el elote terminó siendo la estrella.">Big Boi for the table, three sauces, all-around the right call. The mussels were unreal and the corn was somehow the highlight.</p>
+        <div class="review-foot"><div class="avatar">D</div><div class="review-meta"><span class="review-name">Daniela R.</span><span class="review-when">Google · 2 mo ago</span></div></div>
+      </article>
+
+      <article class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote" data-en="Came for the $28 Tuesday boil, stayed for the music. DJ Chris Dollar plays the throwbacks. Place was packed by 8." data-es="Fui por el $28 boil del martes, me quedé por la música. DJ Chris Dollar pone los clásicos. Lleno a las 8.">Came for the $28 Tuesday boil, stayed for the music. DJ Chris Dollar plays the throwbacks. Place was packed by 8.</p>
+        <div class="review-foot"><div class="avatar">M</div><div class="review-meta"><span class="review-name">Marcus T.</span><span class="review-when">Google · 6 mo ago</span></div></div>
+      </article>
+
+      <article class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote" data-en="AYCE Friday with the lobster upgrade is a steal. Servers refilled us four times. Brought the kids — they ate, we ate, everyone won." data-es="El AYCE del viernes con upgrade de langosta es robo. Nos rellenaron cuatro veces. Llevé a los niños — comieron, comimos, todos contentos.">AYCE Friday with the lobster upgrade is a steal. Servers refilled us four times. Brought the kids — they ate, we ate, everyone won.</p>
+        <div class="review-foot"><div class="avatar">J</div><div class="review-meta"><span class="review-name">Jasmine P.</span><span class="review-when">Google · 4 mo ago</span></div></div>
+      </article>
+
+      <article class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote" data-en="The Mania sauce is unreal. Bought a side just to drink it. Reggae Thursday is a vibe — DJ Silk knows his stuff." data-es="La salsa Mania es brutal. Pedí una extra solo para beberla. El jueves reggae es una vibra — DJ Silk sabe lo que hace.">The Mania sauce is unreal. Bought a side just to drink it. Reggae Thursday is a vibe — DJ Silk knows his stuff.</p>
+        <div class="review-foot"><div class="avatar">L</div><div class="review-meta"><span class="review-name">Luis F.</span><span class="review-when">Google · 8 mo ago</span></div></div>
+      </article>
+
+      <article class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote" data-en="Brunch was solid — the salmon bites with mania sauce should be illegal. Service was warm, gratuity is built in so just enjoy." data-es="El brunch estuvo sólido — los salmon bites con salsa mania deberían ser ilegales. Servicio cálido, la propina está incluida así que disfruta.">Brunch was solid — the salmon bites with mania sauce should be illegal. Service was warm, gratuity is built in so just enjoy.</p>
+        <div class="review-foot"><div class="avatar">A</div><div class="review-meta"><span class="review-name">Aaliyah K.</span><span class="review-when">Google · 3 mo ago</span></div></div>
+      </article>
+
+      <article class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote" data-en="BOGO Saturday is the move. Got a pound of crab + half off shrimp. Tab came out to half what it would anywhere else in LI." data-es="El BOGO del sábado es la jugada. Pedí 1lb de crab + ½ de camarón. La cuenta salió a la mitad de cualquier otro lugar en LI.">BOGO Saturday is the move. Got a pound of crab + half off shrimp. Tab came out to half what it would anywhere else in LI.</p>
+        <div class="review-foot"><div class="avatar">R</div><div class="review-meta"><span class="review-name">Rashid M.</span><span class="review-when">Google · 1 mo ago</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION PREVIEW -->
+<section class="loc-prev">
+  <div class="wrap loc-grid">
+    <div class="loc-info">
+      <span class="eyebrow reveal" data-en="Find Us" data-es="Encuéntranos">Find Us</span>
+      <h2 class="reveal"><span data-en="On" data-es="En">On</span> <span class="ed">Merrick Road.</span></h2>
+      <p class="reveal" data-en="234 Merrick Road, smack in the middle of Oceanside. Five minutes from the Long Beach Bridge, two blocks from the LIRR. Plenty of street parking after 6pm." data-es="234 Merrick Road, en el corazón de Oceanside. Cinco minutos del Long Beach Bridge, dos cuadras del LIRR. Estacionamiento en la calle después de las 6pm.">234 Merrick Road, smack in the middle of Oceanside. Five minutes from the Long Beach Bridge, two blocks from the LIRR. Plenty of street parking after 6pm.</p>
+      <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap" class="reveal">
+        <a href="contact.html" class="btn btn-primary"><span data-en="Reserve" data-es="Reservar">Reserve</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        <a href="tel:+15166152197" class="btn btn-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (516) 615-2197</a>
+      </div>
+    </div>
+
+    <div class="loc-card reveal">
+      <div class="loc-card-row">
+        <span class="loc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div class="loc-row-info"><span class="k" data-en="Address" data-es="Dirección">Address</span><span class="v">234 Merrick Rd</span></div>
+      </div>
+      <div class="loc-card-row">
+        <span class="loc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+        <div class="loc-row-info"><span class="k" data-en="Hours" data-es="Horario">Hours</span><span class="v" data-en="Tue–Sun · 4pm – late" data-es="Mar–Dom · 4pm – tarde">Tue–Sun · 4pm – late</span></div>
+      </div>
+      <div class="loc-card-row">
+        <span class="loc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div class="loc-row-info"><span class="k" data-en="Phone" data-es="Teléfono">Phone</span><span class="v">(516) 615-2197</span></div>
+      </div>
+      <div class="loc-card-row">
+        <span class="loc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+        <div class="loc-row-info"><span class="k">Instagram</span><span class="v">@seafoodmaniaboil</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="wrap">
+    <h3><span data-en="Reservations" data-es="Reservas">Reservations</span> <span class="ed" data-en="recommended for 4+." data-es="recomendadas para 4+.">recommended for 4+.</span></h3>
+    <a href="contact.html" class="btn"><span data-en="Reserve a table" data-es="Reserva mesa">Reserve a table</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-tag" data-en="Seafood · Brunch · Beats" data-es="Mariscos · Brunch · Beats">Seafood · Brunch · Beats</span>
+        <div class="foot-brand">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY · EST 2021</small></div>
+      </div>
+      <div>
+        <h4 class="foot-h" data-en="Visit" data-es="Visita">Visit</h4>
+        <ul>
+          <li>234 Merrick Rd</li>
+          <li>Oceanside, NY 11572</li>
+          <li><a href="tel:+15166152197">(516) 615-2197</a></li>
+          <li><a href="https://instagram.com/seafoodmaniaboil" target="_blank" rel="noopener">@seafoodmaniaboil</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="foot-h" data-en="Hours" data-es="Horario">Hours</h4>
+        <ul>
+          <li data-en="Mon · Closed" data-es="Lun · Cerrado">Mon · Closed</li>
+          <li data-en="Tue–Thu · 4pm – 11pm" data-es="Mar–Jue · 4pm – 11pm">Tue–Thu · 4pm – 11pm</li>
+          <li data-en="Fri–Sat · 4pm – 1am" data-es="Vie–Sáb · 4pm – 1am">Fri–Sat · 4pm – 1am</li>
+          <li data-en="Sun Brunch · 12pm – 4pm" data-es="Dom Brunch · 12pm – 4pm">Sun Brunch · 12pm – 4pm</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="foot-h" data-en="Explore" data-es="Explorar">Explore</h4>
+        <ul>
+          <li><a href="menu.html" data-en="Full Menu" data-es="Menú Completo">Full Menu</a></li>
+          <li><a href="boil-builder.html" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</a></li>
+          <li><a href="events.html" data-en="Events" data-es="Eventos">Events</a></li>
+          <li><a href="contact.html" data-en="Reservations" data-es="Reservas">Reservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <small>© 2026 Seafood Mania Boil · 20% gratuity added to all parties · 90-min seating</small>
+      <div class="foot-soc">
+        <a href="https://instagram.com/seafoodmaniaboil" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://maps.google.com" aria-label="Maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        <a href="tel:+15166152197" aria-label="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>40);
+  const sc=document.documentElement,max=sc.scrollHeight-sc.clientHeight;
+  document.getElementById('prog').style.width=(window.scrollY/max*100)+'%';
+});
+document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+
+// i18n
+const LANG_KEY='sm_lang';
+document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.enOrig=el.innerHTML});
+function setLangHTML(l){
+  document.body.classList.toggle('es',l==='es');
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    if(l==='es'&&el.dataset.es)el.innerHTML=el.dataset.es;
+    else if(el.dataset.enOrig)el.innerHTML=el.dataset.enOrig;
+  });
+  document.documentElement.lang=l;
+  document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  document.getElementById('lang').classList.toggle('es',l==='es');
+  localStorage.setItem(LANG_KEY,l);
+}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLangHTML(b.dataset.lang)));
+setLangHTML(localStorage.getItem(LANG_KEY)||'en');
+
+// Reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.stagger').forEach(el=>io.observe(el));
+
+// Bubbles
+const bf=document.getElementById('bubbles');
+if(bf){
+  for(let i=0;i<14;i++){
+    const b=document.createElement('div');
+    b.className='bubble';
+    const s=8+Math.random()*44;
+    b.style.width=s+'px';b.style.height=s+'px';
+    b.style.left=Math.random()*100+'%';
+    b.style.animationDelay=(Math.random()*15)+'s';
+    b.style.animationDuration=(10+Math.random()*15)+'s';
+    bf.appendChild(b);
+  }
+}
+</script>
+</body>
+</html>

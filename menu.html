@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Menu — Seafood Mania · Oceanside, NY</title>
+<meta name="description" content="Full menu: signature boils, build-your-own boil, fried catch, raw bar, salads, snacks, drinks, happy hour, $2 Tuesday and weekend BOGO."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,30..150,0..1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1820'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='central' font-family='Bebas Neue, Impact, sans-serif' font-size='34' fill='%23ff5e4f' font-weight='700'%3ESM%3C/text%3E%3C/svg%3E"/>
+<style>
+:root{--bg:#0a1820;--bg-2:#112832;--bg-3:#1a3a45;--line:#1f3e4a;--paper:#f7eed8;--paper-2:#ede0c2;--chrome:#e8e0c8;--mute:#8a9aa5;--coral:#ff5e4f;--coral-deep:#c4392c;--aqua:#2dd4bf;--gold:#d9a441;--ink:#0a1820}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--chrome);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:radial-gradient(1200px 600px at 12% -10%,rgba(255,94,79,.12),transparent 60%),radial-gradient(900px 500px at 92% 110%,rgba(45,212,191,.08),transparent 60%),var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+@media (max-width:680px){.wrap{padding:0 22px}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV (shared) */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;backdrop-filter:blur(14px);background:rgba(10,24,32,.75);border-bottom:1px solid var(--line);transition:padding .3s}
+.nav.scrolled{padding:12px 0;background:rgba(10,24,32,.94)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--paper)}
+.brand-mark{width:44px;height:44px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;color:var(--bg);box-shadow:0 0 0 1px var(--bg-2),0 8px 24px -8px var(--coral)}
+.brand-text{display:flex;flex-direction:column;line-height:.92;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em}
+.brand-text .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:500;font-size:.72em;display:block;line-height:.85;margin-top:1px;letter-spacing:0}
+.brand-text small{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--mute);letter-spacing:.16em;margin-top:3px;text-transform:uppercase}
+.nav-links{display:flex;gap:30px;align-items:center;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.12em}
+.nav-links a{position:relative;padding:6px 0;color:var(--chrome);transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--paper)}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--coral);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-side{display:flex;align-items:center;gap:14px}
+.lang-toggle{display:flex;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:3px;position:relative;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.12em}
+.lang-toggle button{padding:6px 12px;border-radius:999px;color:var(--mute);transition:color .3s;position:relative;z-index:2}
+.lang-toggle button.active{color:var(--bg)}
+.lang-toggle::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--coral);border-radius:999px;transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:1}
+.lang-toggle.es::before{transform:translateX(100%)}
+.nav-cta,.nav-links a.nav-cta{background:var(--coral);color:var(--bg) !important;padding:11px 18px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all .3s}
+.nav-cta:hover{background:var(--paper);transform:translateY(-1px)}
+.nav-cta::after{display:none !important}
+.nav-toggle{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);align-items:center;justify-content:center}
+.nav-toggle span{display:block;width:18px;height:1.5px;background:var(--paper);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--paper)}
+.nav-toggle span::before{top:-5px}
+.nav-toggle span::after{top:5px}
+@media (max-width:1100px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line);align-items:flex-start}.nav-links.open{display:flex}.nav-toggle{display:inline-flex}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--coral);text-transform:uppercase}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--coral);border-radius:50%}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:15px;transition:all .35s}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--coral);color:var(--bg)}
+.btn-primary:hover{background:var(--paper);transform:translateY(-2px)}
+.btn-line{border:1.5px solid var(--chrome);color:var(--chrome)}
+.btn-line:hover{background:var(--chrome);color:var(--bg)}
+
+/* HEAD */
+.head{padding:160px 0 30px;position:relative;z-index:2;text-align:center}
+.head h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,11vw,180px);line-height:.86;color:var(--paper);margin-top:24px}
+.head h1 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;font-size:.95em}
+.head .sub{font-family:'Fraunces',serif;font-size:21px;color:var(--chrome);max-width:680px;margin:24px auto 0;line-height:1.5;opacity:.85}
+.head-note{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:8px 16px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.head-note::before{content:"●";color:var(--gold)}
+
+/* CAT BAR */
+.cat-bar{position:sticky;top:78px;z-index:40;background:rgba(10,24,32,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-top:48px}
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 4px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex-shrink:0;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:13px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--mute);transition:all .3s}
+.cats button:hover{border-color:var(--chrome);color:var(--chrome)}
+.cats button.active{background:var(--coral);color:var(--bg);border-color:var(--coral)}
+
+/* MENU SECTION */
+.menu-section{padding:80px 0 40px;position:relative;z-index:2;scroll-margin-top:140px}
+.menu-section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,80px);line-height:.92;color:var(--paper);margin-bottom:32px;display:flex;align-items:baseline;gap:18px}
+.menu-section h2 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.menu-section h2 .num{font-family:'JetBrains Mono',monospace;font-size:.28em;color:var(--gold);letter-spacing:.16em}
+.menu-section h2 .note{display:block;font-family:'JetBrains Mono',monospace;font-size:.22em;color:var(--mute);letter-spacing:.16em;text-transform:uppercase;font-weight:400;margin-left:auto}
+
+/* CARD GRID */
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:900px){.items{grid-template-columns:1fr}}
+
+.item{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:24px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;transition:transform .4s,border-color .4s}
+.item:hover{transform:translateY(-3px);border-color:var(--coral)}
+.item-info{flex:1}
+.item-name{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--paper);letter-spacing:.04em;line-height:1.1}
+.item-name .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.item-desc{font-size:13.5px;line-height:1.5;color:var(--chrome);opacity:.85;margin-top:8px}
+.item-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.item-tag{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.item-tag.hot{color:var(--coral);border-color:var(--coral)}
+.item-tag.gold{color:var(--gold);border-color:var(--gold)}
+.item-tag.aqua{color:var(--aqua);border-color:var(--aqua)}
+.item-price{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--coral);letter-spacing:.04em;line-height:1;flex-shrink:0;text-align:right}
+.item-price small{display:block;font-family:'Inter',sans-serif;font-size:12px;color:var(--mute);font-weight:400;letter-spacing:0;text-transform:none;margin-top:4px}
+.item.spec{background:linear-gradient(135deg,var(--bg-3),var(--bg-2));border-color:var(--coral)}
+.item.spec .item-name{color:var(--coral)}
+
+/* SIMPLE LIST (no description items) */
+.simple-list{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:24px 30px;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+@media (max-width:680px){.simple-list{grid-template-columns:1fr}}
+.simple-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);gap:18px}
+.simple-row:last-child,.simple-row:nth-last-child(2){border-bottom:none}
+.simple-row .info{flex:1}
+.simple-row .name{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--paper);letter-spacing:.04em;line-height:1}
+.simple-row .desc{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.4}
+.simple-row .price{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--coral);letter-spacing:.04em}
+
+/* $2 TUESDAY CALLOUT */
+.callout{padding:48px 0;background:var(--coral);color:var(--bg);position:relative;overflow:hidden}
+.callout::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 80% 50%,rgba(10,24,32,.2),transparent 60%);pointer-events:none}
+.callout .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.callout-info{display:flex;flex-direction:column;gap:6px}
+.callout-tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.callout h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,3.5vw,46px);line-height:.92;letter-spacing:.005em}
+.callout h3 .ed{font-family:'Fraunces',serif;font-style:italic;font-weight:400}
+.callout-list{display:flex;gap:14px;flex-wrap:wrap}
+.callout-list span{padding:8px 14px;background:rgba(10,24,32,.18);border:1px solid rgba(10,24,32,.3);border-radius:999px;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.06em}
+
+/* GRATUITY NOTE FOOT */
+.foot-note{padding:60px 0;text-align:center}
+.foot-note p{font-family:'Fraunces',serif;font-style:italic;color:var(--mute);font-size:16px;max-width:620px;margin:0 auto;line-height:1.5}
+
+/* FOOTER */
+footer{background:#04101a;color:var(--chrome);padding:80px 0 36px;border-top:1px solid var(--line);position:relative;z-index:2}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:50px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--paper);letter-spacing:.04em;line-height:.92}
+.foot-brand .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;display:block;font-size:.7em;line-height:.9;margin-top:2px}
+.foot-brand small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.foot-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--coral);margin-bottom:18px;text-transform:uppercase}
+.foot-h{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.14em;margin-bottom:18px;color:var(--coral)}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+footer ul a{font-size:14px;color:var(--mute);transition:color .25s}
+footer ul a:hover{color:var(--chrome)}
+.foot-bottom{padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.foot-bottom small{font-size:11.5px;color:var(--mute);font-family:'JetBrains Mono',monospace}
+.foot-soc{display:flex;gap:10px}
+.foot-soc a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .3s}
+.foot-soc a:hover{background:var(--coral);border-color:var(--coral);color:var(--bg)}
+.foot-soc svg{width:16px;height:16px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:translateY(0)}
+.stagger > *{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.stagger.in > *{opacity:1;transform:translateY(0)}
+.stagger.in > *:nth-child(2){transition-delay:.05s}
+.stagger.in > *:nth-child(3){transition-delay:.1s}
+.stagger.in > *:nth-child(4){transition-delay:.15s}
+.stagger.in > *:nth-child(5){transition-delay:.2s}
+.stagger.in > *:nth-child(6){transition-delay:.25s}
+.scroll-prog{position:fixed;top:0;left:0;height:2px;background:var(--coral);width:0;z-index:60;transition:width .1s}
+</style>
+</head>
+<body>
+
+<div class="scroll-prog" id="prog"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-row">
+    <a href="index.html" class="brand"><span class="brand-mark">SM</span><span class="brand-text">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY</small></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" data-en="Home" data-es="Inicio">Home</a>
+      <a href="menu.html" class="active" data-en="Menu" data-es="Menú">Menu</a>
+      <a href="boil-builder.html" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</a>
+      <a href="events.html" data-en="Events" data-es="Eventos">Events</a>
+      <a href="contact.html" data-en="Visit" data-es="Visita">Visit</a>
+    </div>
+    <div class="nav-side">
+      <div class="lang-toggle" id="lang"><button data-lang="en" class="active">EN</button><button data-lang="es">ES</button></div>
+      <a href="contact.html" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+        <span data-en="Reserve" data-es="Reservar">Reserve</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HEAD -->
+<header class="head">
+  <div class="wrap">
+    <span class="eyebrow reveal" data-en="The Menu" data-es="El Menú">The Menu</span>
+    <h1 class="reveal"><span data-en="Boiled" data-es="Cocido">Boiled</span> <span class="ed" data-en="to order." data-es="a la orden.">to order.</span></h1>
+    <p class="sub reveal" data-en="One pot, your spice level, your seafood. Built fresh — no warming tray, no shortcuts. Mild, medium, or hot. Three sauces on every table." data-es="Una olla, tu picante, tus mariscos. Hecho fresco — sin charola caliente, sin atajos. Mild, medium o hot. Tres salsas en cada mesa.">One pot, your spice level, your seafood. Built fresh — no warming tray, no shortcuts. Mild, medium, or hot. Three sauces on every table.</p>
+    <span class="head-note" data-en="20% gratuity · 90-min seating · Dine-in only on specials" data-es="20% propina · 90 min de mesa · Specials solo dine-in">20% gratuity · 90-min seating · Dine-in only on specials</span>
+  </div>
+</header>
+
+<!-- CAT BAR -->
+<div class="cat-bar">
+  <div class="wrap">
+    <div class="cats" id="cats">
+      <button class="active" data-target="boils">SIGNATURE BOILS</button>
+      <button data-target="byo" data-en="BUILD YOUR OWN" data-es="ARMA EL TUYO">BUILD YOUR OWN</button>
+      <button data-target="fried" data-en="FRIED CATCH" data-es="FRITOS">FRIED CATCH</button>
+      <button data-target="raw">RAW BAR</button>
+      <button data-target="salads" data-en="SALADS" data-es="ENSALADAS">SALADS</button>
+      <button data-target="snacks" data-en="SNACKS" data-es="SNACKS">SNACKS</button>
+      <button data-target="drinks" data-en="DRINKS" data-es="BEBIDAS">DRINKS</button>
+      <button data-target="mock" data-en="MOCKTAILS" data-es="MOCKTAILS">MOCKTAILS</button>
+      <button data-target="hh">HAPPY HOUR</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOILS -->
+<section class="menu-section" id="boils">
+  <div class="wrap">
+    <h2><span class="num">01</span> <span data-en="Signature" data-es="Boils">Signature</span> <span class="ed">Boils.</span> <span class="note" data-en="Mild · Medium · Hot" data-es="Mild · Medium · Hot">Mild · Medium · Hot</span></h2>
+    <div class="items stagger">
+      <article class="item spec">
+        <div class="item-info"><h3 class="item-name"><span data-en="The Big" data-es="El Big">The Big</span> <span class="ed">Boi.</span></h3><p class="item-desc" data-en="1lb snow crab legs, lobster tail, 1lb shrimp, 1lb mussels, potato, corn." data-es="1lb snow crab, cola de langosta, 1lb camarón, 1lb mejillones, papa, elote.">1lb snow crab legs, lobster tail, 1lb shrimp, 1lb mussels, potato, corn.</p><div class="item-tags"><span class="item-tag hot">SIGNATURE</span><span class="item-tag" data-en="Feeds 2" data-es="Para 2">Feeds 2</span></div></div>
+        <span class="item-price">$120</span>
+      </article>
+
+      <article class="item">
+        <div class="item-info"><h3 class="item-name"><span data-en="Cajun" data-es="Cajun">Cajun</span> <span class="ed">Mania.</span></h3><p class="item-desc" data-en="1 snow crab cluster leg, shrimp, mussels, potato, corn." data-es="1 cluster de snow crab, camarón, mejillones, papa, elote.">1 snow crab cluster leg, shrimp, mussels, potato, corn.</p><div class="item-tags"><span class="item-tag" data-en="Starter" data-es="De entrada">Starter</span></div></div>
+        <span class="item-price">$50</span>
+      </article>
+
+      <article class="item">
+        <div class="item-info"><h3 class="item-name"><span data-en="Mania" data-es="Mania">Mania</span> <span class="ed">Mega.</span></h3><p class="item-desc" data-en="8oz lobster tail, 1lb shrimp, ½lb snow crab legs." data-es="8oz cola de langosta, 1lb camarón, ½lb snow crab.">8oz lobster tail, 1lb shrimp, ½lb snow crab legs.</p><div class="item-tags"><span class="item-tag aqua">NEW</span></div></div>
+        <span class="item-price">$74</span>
+      </article>
+
+      <article class="item">
+        <div class="item-info"><h3 class="item-name">$28 Crab &amp; <span class="ed">Shrimp.</span></h3><p class="item-desc" data-en="2 crab cluster + 6 shrimp. Tuesday & Thursday — dine in only." data-es="2 cluster de crab + 6 camarones. Mar y Jue — solo dine-in.">2 crab cluster + 6 shrimp. Tuesday &amp; Thursday — dine in only.</p><div class="item-tags"><span class="item-tag gold">TUE · THU</span><span class="item-tag" data-en="Dine in only" data-es="Solo dine-in">Dine in only</span></div></div>
+        <span class="item-price">$28</span>
+      </article>
+
+      <article class="item">
+        <div class="item-info"><h3 class="item-name">BOGO 50% <span class="ed" data-en="Off." data-es="Off.">Off.</span></h3><p class="item-desc" data-en="Friday & Saturday only. Buy 1lb crab, shrimp, or mussels — get ½lb shrimp/clams/mussels at half price. Dine in only." data-es="Solo vie y sáb. Compra 1lb de crab, camarón o mejillones — ½lb de camarón/clams/mejillones al 50%. Solo dine-in.">Friday &amp; Saturday only. Buy 1lb crab, shrimp, or mussels — get ½lb shrimp/clams/mussels at half price. Dine in only.</p><div class="item-tags"><span class="item-tag hot">FRI · SAT</span></div></div>
+        <span class="item-price" style="font-size:18px;color:var(--gold)" data-en="See server" data-es="Pregunta">See server</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BYO -->
+<section class="menu-section" id="byo">
+  <div class="wrap">
+    <h2><span class="num">02</span> <span data-en="Build" data-es="Arma">Build</span> <span class="ed" data-en="your own." data-es="el tuyo.">your own.</span></h2>
+    <div class="items stagger">
+      <article class="item"><div class="item-info"><h3 class="item-name" data-en="Whole Lobster" data-es="Langosta entera">Whole Lobster</h3><p class="item-desc" data-en="Market price. Ask your server for sizing & catch of the day." data-es="Precio de mercado. Pregunta al mesero por tamaño y captura del día.">Market price. Ask your server for sizing &amp; catch of the day.</p></div><span class="item-price">MP</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">1lb Snow Crab Legs</h3><p class="item-desc" data-en="Fresh, never frozen. Cluster legs cracked open." data-es="Fresco, nunca congelado. Cluster legs abiertos.">Fresh, never frozen. Cluster legs cracked open.</p></div><span class="item-price">$38</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">1lb Shrimp <span style="font-size:.6em;color:var(--mute)">(headless)</span></h3><p class="item-desc" data-en="Jumbo shrimp, peeled and deveined." data-es="Camarón jumbo, pelado y limpio.">Jumbo shrimp, peeled and deveined.</p></div><span class="item-price">$23</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name" data-en="Lobster Tail" data-es="Cola de langosta">Lobster Tail</h3><p class="item-desc" data-en="6–8oz tail, butter-basted to order." data-es="Cola 6–8oz, bañada en mantequilla a la orden.">6–8oz tail, butter-basted to order.</p></div><span class="item-price">$30</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">1lb Mussels</h3><p class="item-desc" data-en="PEI mussels, steamed in our broth." data-es="Mejillones PEI, al vapor en nuestro caldo.">PEI mussels, steamed in our broth.</p></div><span class="item-price">$17</span></article>
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--paper);letter-spacing:.04em;margin:48px 0 18px"><span data-en="Pick your" data-es="Elige tu">Pick your</span> <span style="font-family:'Fraunces',serif;font-style:italic;color:var(--coral)" data-en="sauce." data-es="salsa.">sauce.</span></h3>
+    <div class="simple-list">
+      <div class="simple-row"><div class="info"><div class="name" data-en="Original butter" data-es="Mantequilla original">Original butter</div><div class="desc" data-en="Clean, light. House pick." data-es="Limpia, suave. Recomendada de la casa.">Clean, light. House pick.</div></div><div class="price" data-en="Included" data-es="Incluida">Included</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Garlic butter" data-es="Mantequilla de ajo">Garlic butter</div><div class="desc" data-en="Confited garlic, butter, herbs." data-es="Ajo confitado, mantequilla, hierbas.">Confited garlic, butter, herbs.</div></div><div class="price" data-en="Included" data-es="Incluida">Included</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Mania's special</div><div class="desc" data-en="Our signature blend. Spicy, smoky, addictive." data-es="Nuestra mezcla insignia. Picante, ahumada, adictiva.">Our signature blend. Spicy, smoky, addictive.</div></div><div class="price" data-en="Included" data-es="Incluida">Included</div></div>
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--paper);letter-spacing:.04em;margin:48px 0 18px">Add-<span style="font-family:'Fraunces',serif;font-style:italic;color:var(--coral)">ons.</span></h3>
+    <div class="simple-list">
+      <div class="simple-row"><div class="info"><div class="name" data-en="Andouille / Turkey sausage" data-es="Chorizo Andouille / Pavo">Andouille / Turkey sausage</div></div><div class="price">$6</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Hard boiled egg" data-es="Huevo duro">Hard boiled egg</div></div><div class="price">$4</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Broccoli" data-es="Brócoli">Broccoli</div></div><div class="price">$5</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Potato" data-es="Papa">Potato</div></div><div class="price">$3</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Corn" data-es="Elote">Corn</div></div><div class="price">$4</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Ramen</div><div class="desc" data-en="In the broth. Trust." data-es="En el caldo. Confía.">In the broth. Trust.</div></div><div class="price">$6</div></div>
+    </div>
+
+    <div style="margin-top:32px;text-align:center"><a href="boil-builder.html" class="btn btn-primary"><span data-en="Build my boil" data-es="Armar mi boil">Build my boil</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<!-- FRIED CATCH -->
+<section class="menu-section" id="fried">
+  <div class="wrap">
+    <h2><span class="num">03</span> Mania's <span class="ed" data-en="fried catch." data-es="frituras.">fried catch.</span></h2>
+    <div class="items stagger">
+      <article class="item"><div class="item-info"><h3 class="item-name" data-en="Salmon Bites" data-es="Bites de Salmón">Salmon Bites</h3><p class="item-desc" data-en="Fried salmon cubes, fries, house mania sauce." data-es="Cubos de salmón fritos, papas, salsa mania de la casa.">Fried salmon cubes, fries, house mania sauce.</p></div><span class="item-price">$19</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name" data-en="Fried Shrimp" data-es="Camarón Frito">Fried Shrimp</h3><p class="item-desc" data-en="Crispy shrimp + fries + mania sauce. Add mac &amp; cheese +$5." data-es="Camarón crujiente + papas + salsa mania. Suma mac &amp; cheese +$5.">Crispy shrimp + fries + mania sauce. Add mac &amp; cheese +$5.</p></div><span class="item-price">$19</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name" data-en="Lobster Meal" data-es="Plato de Langosta">Lobster Meal</h3><p class="item-desc" data-en="(2) 6–8oz twin tails with a side of fries." data-es="(2) colas gemelas 6–8oz con papas.">(2) 6–8oz twin tails with a side of fries.</p><div class="item-tags"><span class="item-tag gold">PREMIUM</span></div></div><span class="item-price">$65</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Calamari</h3><p class="item-desc" data-en="Lightly fried, tossed in sweet chili." data-es="Frito ligero, en chili dulce.">Lightly fried, tossed in sweet chili.</p></div><span class="item-price">$22</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Fish &amp; Chips</h3><p class="item-desc" data-en="Fried whiting, fries, mania sauce." data-es="Whiting frito, papas, salsa mania.">Fried whiting, fries, mania sauce.</p></div><span class="item-price">$19</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name" data-en="Fish &amp; Shrimp Combo" data-es="Combo Pescado &amp; Camarón">Fish &amp; Shrimp Combo</h3><p class="item-desc" data-en="2 fried fish + 4 shrimp + mac &amp; cheese." data-es="2 pescados fritos + 4 camarones + mac &amp; cheese.">2 fried fish + 4 shrimp + mac &amp; cheese.</p></div><span class="item-price">$30</span></article>
+      <article class="item spec"><div class="item-info"><h3 class="item-name" data-en="Fried Lobster Combo" data-es="Combo Langosta Frita">Fried Lobster Combo</h3><p class="item-desc" data-en="8oz lobster + 4 shrimp + mac &amp; cheese." data-es="8oz langosta + 4 camarones + mac &amp; cheese.">8oz lobster + 4 shrimp + mac &amp; cheese.</p><div class="item-tags"><span class="item-tag hot">CULT FAV</span></div></div><span class="item-price">$50</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- RAW BAR -->
+<section class="menu-section" id="raw">
+  <div class="wrap">
+    <h2><span class="num">04</span> <span data-en="Raw" data-es="Raw">Raw</span> <span class="ed">bar.</span></h2>
+    <div class="simple-list" style="grid-template-columns:1fr 1fr">
+      <div class="simple-row"><div class="info"><div class="name">Oysters · ½ Dozen</div><div class="desc" data-en="East coast selection, mignonette, lemon" data-es="Selección de la costa este, mignonette, limón">East coast selection, mignonette, lemon</div></div><div class="price">$20</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Oysters · Dozen</div><div class="desc" data-en="Best deal on the table" data-es="Mejor precio del menú">Best deal on the table</div></div><div class="price">$38</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SALADS -->
+<section class="menu-section" id="salads">
+  <div class="wrap">
+    <h2><span class="num">05</span> <span data-en="Soup &amp;" data-es="Sopa &amp;">Soup &amp;</span> <span class="ed">salad.</span></h2>
+    <div class="items stagger">
+      <article class="item"><div class="item-info"><h3 class="item-name">Mania Salad</h3><p class="item-desc" data-en="Mixed greens, feta, cucumbers, olives, cherry tomatoes, balsamic." data-es="Mezcla de greens, feta, pepino, aceitunas, tomates cherry, balsámico.">Mixed greens, feta, cucumbers, olives, cherry tomatoes, balsamic.</p><div class="item-tags"><span class="item-tag" data-en="Add Shrimp +$12" data-es="Suma Camarón +$12">Add Shrimp +$12</span><span class="item-tag gold" data-en="Add Lobster +$22" data-es="Suma Langosta +$22">Add Lobster +$22</span><span class="item-tag" data-en="Jerk Skewers +$13" data-es="Pinchos Jerk +$13">Jerk Skewers +$13</span></div></div><span class="item-price">$15</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Caesar Salad</h3><p class="item-desc" data-en="Romaine, croutons, parmesan, side of caesar dressing." data-es="Romaine, crutones, parmesano, dressing césar al lado.">Romaine, croutons, parmesan, side of caesar dressing.</p><div class="item-tags"><span class="item-tag" data-en="Add Shrimp +$12" data-es="Suma Camarón +$12">Add Shrimp +$12</span><span class="item-tag gold" data-en="Add Lobster +$22" data-es="Suma Langosta +$22">Add Lobster +$22</span><span class="item-tag" data-en="Grilled Chicken Skewers" data-es="Pinchos Pollo a la Parrilla">Grilled Chicken Skewers</span></div></div><span class="item-price">$15</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- SNACKS -->
+<section class="menu-section" id="snacks">
+  <div class="wrap">
+    <h2><span class="num">06</span> <span class="ed">Snacks.</span></h2>
+    <div class="items stagger">
+      <article class="item"><div class="item-info"><h3 class="item-name">Wings</h3><p class="item-desc" data-en="Lemon pepper, garlic parm, sweet chili, or buffalo. Tossed and served with fries." data-es="Lemon pepper, garlic parm, sweet chili o buffalo. Servido con papas.">Lemon pepper, garlic parm, sweet chili, or buffalo. Tossed and served with fries.</p></div><span class="item-price">$11</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Mozzarella Sticks</h3><p class="item-desc" data-en="Four crispy breaded cheese sticks." data-es="Cuatro palitos de queso empanizados.">Four crispy breaded cheese sticks.</p></div><span class="item-price">$10</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Seafood Nachos</h3><p class="item-desc" data-en="Grill-fried tortillas, shrimp, crab meat, jalapeños, red onions, cheese." data-es="Tortillas a la parrilla, camarón, carne de crab, jalapeños, cebolla morada, queso.">Grill-fried tortillas, shrimp, crab meat, jalapeños, red onions, cheese.</p></div><span class="item-price">$13</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- DRINKS -->
+<section class="menu-section" id="drinks">
+  <div class="wrap">
+    <h2><span class="num">07</span> <span data-en="Drinks" data-es="Bebidas">Drinks</span> <span class="ed" data-en="&amp; brews." data-es="&amp; cervezas.">&amp; brews.</span></h2>
+    <div class="simple-list">
+      <div class="simple-row"><div class="info"><div class="name">Corona</div></div><div class="price">$7</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Bud Light</div></div><div class="price">$7</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Coors Light</div></div><div class="price">$7</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Heineken</div></div><div class="price">$7</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Blue Moon</div></div><div class="price">$7</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Martini</div></div><div class="price">$13</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Margarita</div></div><div class="price">$13</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Mania's Bellini</div></div><div class="price">$11</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Jagerbomb</div><div class="desc">Jagermeister + Redbull</div></div><div class="price">$11</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Soda / Juice" data-es="Soda / Jugo">Soda / Juice</div><div class="desc">7-Up · Pepsi · Lemonade · Pineapple · Cranberry</div></div><div class="price">$4.95</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Water" data-es="Agua">Water</div></div><div class="price">$5.95</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Sparkling Water" data-es="Agua Mineral">Sparkling Water</div><div class="desc">Acqua Panna · San Pellegrino</div></div><div class="price">$12</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKTAILS -->
+<section class="menu-section" id="mock">
+  <div class="wrap">
+    <h2><span class="num">08</span> <span class="ed">Mocktails.</span> <span class="note">$9 ea.</span></h2>
+    <div class="items stagger">
+      <article class="item"><div class="item-info"><h3 class="item-name" data-en="Margarita" data-es="Margarita">Margarita</h3><p class="item-desc" data-en="Lime juice, orange juice, agave, seltzer." data-es="Jugo de limón, jugo de naranja, agave, mineral.">Lime juice, orange juice, agave, seltzer.</p></div><span class="item-price">$9</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Tea-Tini</h3><p class="item-desc" data-en="Iced tea, lemon, sugar." data-es="Té helado, limón, azúcar.">Iced tea, lemon, sugar.</p></div><span class="item-price">$9</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Mermaid Refresher</h3><p class="item-desc" data-en="Seltzer, Hawaiian punch, pineapple, lemonade, cherry, lemon." data-es="Mineral, Hawaiian punch, piña, lemonade, cereza, limón.">Seltzer, Hawaiian punch, pineapple, lemonade, cherry, lemon.</p></div><span class="item-price">$9</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Mock-Mule</h3><p class="item-desc" data-en="Ginger beer, lime seltzer, candied ginger, lime." data-es="Ginger beer, lime seltzer, jengibre cristalizado, lima.">Ginger beer, lime seltzer, candied ginger, lime.</p></div><span class="item-price">$9</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Mango-Rita</h3><p class="item-desc" data-en="Mango, lemon-lime soda, sugar." data-es="Mango, soda lima-limón, azúcar.">Mango, lemon-lime soda, sugar.</p></div><span class="item-price">$9</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Sparkling Tropical</h3><p class="item-desc" data-en="Pineapple juice, mango juice, lime, ginger beer." data-es="Jugo de piña, jugo de mango, lima, ginger beer.">Pineapple juice, mango juice, lime, ginger beer.</p></div><span class="item-price">$9</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Mock-Colada</h3><p class="item-desc" data-en="Lime, pineapple, coconut milk, honey, seltzer, cherries, pineapple." data-es="Lima, piña, leche de coco, miel, mineral, cerezas, piña.">Lime, pineapple, coconut milk, honey, seltzer, cherries, pineapple.</p></div><span class="item-price">$9</span></article>
+      <article class="item"><div class="item-info"><h3 class="item-name">Cranberry Spritzer</h3><p class="item-desc" data-en="Seltzer, cranberry, honey, orange." data-es="Mineral, arándano, miel, naranja.">Seltzer, cranberry, honey, orange.</p></div><span class="item-price">$9</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- HAPPY HOUR -->
+<section class="menu-section" id="hh">
+  <div class="wrap">
+    <h2><span class="num">09</span> Happy <span class="ed">Hour.</span> <span class="note">Tue–Fri · 5–7pm · Dine In</span></h2>
+    <div class="simple-list">
+      <div class="simple-row"><div class="info"><div class="name" data-en="Beers" data-es="Cervezas">Beers</div><div class="desc">Corona · Bud Light · Coors · Heineken · Blue Moon</div></div><div class="price">$5</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Martinis" data-es="Martinis">Martinis</div></div><div class="price">$10</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Margaritas" data-es="Margaritas">Margaritas</div></div><div class="price">$10</div></div>
+      <div class="simple-row"><div class="info"><div class="name" data-en="Shots" data-es="Shots">Shots</div><div class="desc">Tequila · Rum · Cognac</div></div><div class="price">$10</div></div>
+      <div class="simple-row"><div class="info"><div class="name">Mania's Bellini</div></div><div class="price">$8</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- $2 TUESDAY CALLOUT -->
+<section class="callout">
+  <div class="wrap">
+    <div class="callout-info">
+      <span class="callout-tag" data-en="$2 Tuesday · 5–7pm · Dine in only" data-es="$2 Martes · 5–7pm · Solo dine-in">$2 Tuesday · 5–7pm · Dine in only</span>
+      <h3><span data-en="Throwback" data-es="Throwback">Throwback</span> <span class="ed">Tuesday.</span></h3>
+    </div>
+    <div class="callout-list">
+      <span data-en="$2 Mini Chicken Taco" data-es="$2 Mini Taco de Pollo">$2 Mini Chicken Taco</span>
+      <span data-en="$2 Mini Shrimp Taco" data-es="$2 Mini Taco de Camarón">$2 Mini Shrimp Taco</span>
+      <span>$2 Margarita</span>
+      <span data-en="Min. 2 per item" data-es="Mín. 2 por ítem">Min. 2 per item</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOT NOTE -->
+<section class="foot-note">
+  <div class="wrap">
+    <p data-en="20% gratuity is added to all parties. Guests have a 90-minute seating time for dining. Substitutions kindly. Boils are non-refundable — please ask your server to try the signature sauces before ordering." data-es="20% de propina se agrega a todas las mesas. 90 minutos de mesa por reserva. Sustituciones con cuidado. Los boils no son reembolsables — pide al mesero probar las salsas insignia antes de ordenar.">20% gratuity is added to all parties. Guests have a 90-minute seating time for dining. Substitutions kindly. Boils are non-refundable — please ask your server to try the signature sauces before ordering.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-tag" data-en="Seafood · Brunch · Beats" data-es="Mariscos · Brunch · Beats">Seafood · Brunch · Beats</span>
+        <div class="foot-brand">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY · EST 2021</small></div>
+      </div>
+      <div><h4 class="foot-h" data-en="Visit" data-es="Visita">Visit</h4><ul><li>234 Merrick Rd</li><li>Oceanside, NY 11572</li><li><a href="tel:+15166152197">(516) 615-2197</a></li><li><a href="https://instagram.com/seafoodmaniaboil" target="_blank" rel="noopener">@seafoodmaniaboil</a></li></ul></div>
+      <div><h4 class="foot-h" data-en="Hours" data-es="Horario">Hours</h4><ul><li data-en="Mon · Closed" data-es="Lun · Cerrado">Mon · Closed</li><li data-en="Tue–Thu · 4pm – 11pm" data-es="Mar–Jue · 4pm – 11pm">Tue–Thu · 4pm – 11pm</li><li data-en="Fri–Sat · 4pm – 1am" data-es="Vie–Sáb · 4pm – 1am">Fri–Sat · 4pm – 1am</li><li data-en="Sun Brunch · 12pm – 4pm" data-es="Dom Brunch · 12pm – 4pm">Sun Brunch · 12pm – 4pm</li></ul></div>
+      <div><h4 class="foot-h" data-en="Explore" data-es="Explorar">Explore</h4><ul><li><a href="menu.html" data-en="Full Menu" data-es="Menú">Full Menu</a></li><li><a href="boil-builder.html" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</a></li><li><a href="events.html" data-en="Events" data-es="Eventos">Events</a></li><li><a href="contact.html" data-en="Reservations" data-es="Reservas">Reservations</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <small>© 2026 Seafood Mania Boil · 20% gratuity added to all parties · 90-min seating</small>
+      <div class="foot-soc">
+        <a href="https://instagram.com/seafoodmaniaboil" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://maps.google.com" aria-label="Maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        <a href="tel:+15166152197" aria-label="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>40);
+  const sc=document.documentElement,max=sc.scrollHeight-sc.clientHeight;
+  document.getElementById('prog').style.width=(window.scrollY/max*100)+'%';
+});
+document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+const LANG_KEY='sm_lang';
+document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.enOrig=el.innerHTML});
+function setLangHTML(l){document.body.classList.toggle('es',l==='es');document.querySelectorAll('[data-en]').forEach(el=>{if(l==='es'&&el.dataset.es)el.innerHTML=el.dataset.es;else if(el.dataset.enOrig)el.innerHTML=el.dataset.enOrig});document.documentElement.lang=l;document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));document.getElementById('lang').classList.toggle('es',l==='es');localStorage.setItem(LANG_KEY,l)}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLangHTML(b.dataset.lang)));
+setLangHTML(localStorage.getItem(LANG_KEY)||'en');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.stagger').forEach(el=>io.observe(el));
+const cats=document.querySelectorAll('.cats button');
+cats.forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.target);if(el)window.scrollTo({top:el.offsetTop-150,behavior:'smooth'});cats.forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
+const sections=['boils','byo','fried','raw','salads','snacks','drinks','mock','hh'].map(id=>document.getElementById(id)).filter(Boolean);
+window.addEventListener('scroll',()=>{const y=window.scrollY+200;let cur=sections[0]?.id;sections.forEach(s=>{if(s.offsetTop<=y)cur=s.id});cats.forEach(b=>b.classList.toggle('active',b.dataset.target===cur))});
+</script>
+</body>
+</html>

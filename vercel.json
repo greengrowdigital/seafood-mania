@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/menu", "destination": "/menu.html" },
+    { "source": "/boil-builder", "destination": "/boil-builder.html" },
+    { "source": "/events", "destination": "/events.html" },
+    { "source": "/contact", "destination": "/contact.html" }
+  ]
+}

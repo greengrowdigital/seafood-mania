@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Build a Boil — Seafood Mania · Oceanside, NY</title>
+<meta name="description" content="Build your boil: pick spice level, proteins, sauce, and add-ons. Live price total. Reserve your boil for tonight."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,30..150,0..1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1820'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='central' font-family='Bebas Neue, Impact, sans-serif' font-size='34' fill='%23ff5e4f' font-weight='700'%3ESM%3C/text%3E%3C/svg%3E"/>
+<style>
+:root{--bg:#0a1820;--bg-2:#112832;--bg-3:#1a3a45;--line:#1f3e4a;--paper:#f7eed8;--paper-2:#ede0c2;--chrome:#e8e0c8;--mute:#8a9aa5;--coral:#ff5e4f;--coral-deep:#c4392c;--aqua:#2dd4bf;--gold:#d9a441;--ink:#0a1820;--good:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--chrome);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:radial-gradient(1200px 600px at 12% -10%,rgba(255,94,79,.12),transparent 60%),radial-gradient(900px 500px at 92% 110%,rgba(45,212,191,.08),transparent 60%),var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+@media (max-width:680px){.wrap{padding:0 22px}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;backdrop-filter:blur(14px);background:rgba(10,24,32,.75);border-bottom:1px solid var(--line);transition:padding .3s}
+.nav.scrolled{padding:12px 0;background:rgba(10,24,32,.94)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--paper)}
+.brand-mark{width:44px;height:44px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;color:var(--bg);box-shadow:0 0 0 1px var(--bg-2),0 8px 24px -8px var(--coral)}
+.brand-text{display:flex;flex-direction:column;line-height:.92;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em}
+.brand-text .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:500;font-size:.72em;display:block;line-height:.85;margin-top:1px;letter-spacing:0}
+.brand-text small{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--mute);letter-spacing:.16em;margin-top:3px;text-transform:uppercase}
+.nav-links{display:flex;gap:30px;align-items:center;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.12em}
+.nav-links a{position:relative;padding:6px 0;color:var(--chrome);transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--paper)}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--coral);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-side{display:flex;align-items:center;gap:14px}
+.lang-toggle{display:flex;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:3px;position:relative;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.12em}
+.lang-toggle button{padding:6px 12px;border-radius:999px;color:var(--mute);transition:color .3s;position:relative;z-index:2}
+.lang-toggle button.active{color:var(--bg)}
+.lang-toggle::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--coral);border-radius:999px;transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:1}
+.lang-toggle.es::before{transform:translateX(100%)}
+.nav-cta,.nav-links a.nav-cta{background:var(--coral);color:var(--bg) !important;padding:11px 18px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all .3s}
+.nav-cta:hover{background:var(--paper);transform:translateY(-1px)}
+.nav-cta::after{display:none !important}
+.nav-toggle{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);align-items:center;justify-content:center}
+.nav-toggle span{display:block;width:18px;height:1.5px;background:var(--paper);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--paper)}
+.nav-toggle span::before{top:-5px}
+.nav-toggle span::after{top:5px}
+@media (max-width:1100px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line);align-items:flex-start}.nav-links.open{display:flex}.nav-toggle{display:inline-flex}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--coral);text-transform:uppercase}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--coral);border-radius:50%}
+
+/* HEAD */
+.head{padding:160px 0 30px;position:relative;z-index:2;text-align:center}
+.head h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,9vw,140px);line-height:.88;color:var(--paper);margin-top:24px}
+.head h1 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;font-size:.95em}
+.head .sub{font-family:'Fraunces',serif;font-size:20px;color:var(--chrome);max-width:600px;margin:24px auto 0;line-height:1.5;opacity:.85}
+
+/* PROGRESS BAR */
+.steps-bar{padding:36px 0 24px;position:relative;z-index:2}
+.steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:740px;margin:0 auto}
+.step{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;transition:all .3s}
+.step.done{border-color:var(--good);background:rgba(52,211,153,.06)}
+.step.active{border-color:var(--coral);background:rgba(255,94,79,.08)}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--bg);color:var(--mute);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600}
+.step.done .step-num{background:var(--good);color:var(--bg)}
+.step.active .step-num{background:var(--coral);color:var(--bg)}
+.step-lab{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.step.done .step-lab,.step.active .step-lab{color:var(--paper)}
+
+/* MAIN GRID */
+.bb-main{padding:24px 0 120px;position:relative;z-index:2}
+.bb-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:48px;align-items:start}
+@media (max-width:1100px){.bb-grid{grid-template-columns:1fr}}
+
+/* BUILDER CARD */
+.bb-card{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:40px}
+@media (max-width:680px){.bb-card{padding:28px}}
+
+.f-section{display:flex;flex-direction:column;gap:18px}
+.f-section h3{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--paper);letter-spacing:.04em;display:flex;align-items:center;gap:14px}
+.f-section h3 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;font-size:.95em}
+.f-section h3 .num{width:32px;height:32px;border-radius:50%;background:var(--coral);color:var(--bg);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:0}
+.f-section .lede{font-size:13.5px;color:var(--mute);line-height:1.55;font-style:italic}
+
+/* SPICE LEVEL */
+.spice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.spice{cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center;transition:all .3s;position:relative}
+.spice:hover{border-color:var(--chrome);transform:translateY(-3px)}
+.spice.active{border-color:var(--coral);background:rgba(255,94,79,.08)}
+.spice-icon{font-size:32px;line-height:1}
+.spice .lvl{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--paper);letter-spacing:.04em;margin-top:12px;display:block}
+.spice .desc{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4}
+.spice.mild .spice-icon{color:var(--aqua)}
+.spice.med .spice-icon{color:var(--gold)}
+.spice.hot .spice-icon{color:var(--coral)}
+.spice.active::after{content:"✓";position:absolute;top:10px;right:12px;color:var(--coral);font-size:14px;font-weight:700}
+
+/* PROTEIN PICKER (qty stepper) */
+.proteins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.proteins{grid-template-columns:1fr}}
+.prot{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:14px;transition:border-color .3s}
+.prot.has-qty{border-color:var(--coral);background:rgba(255,94,79,.04)}
+.prot-info{flex:1;display:flex;flex-direction:column;gap:2px}
+.prot-name{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--paper);letter-spacing:.04em;line-height:1.1}
+.prot-meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase}
+.prot-meta .pr{color:var(--coral)}
+.qty{display:flex;align-items:center;gap:8px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--chrome);font-size:18px;font-weight:600;transition:background .25s}
+.qty button:hover:not(:disabled){background:var(--bg-3)}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty .q{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--paper);min-width:22px;text-align:center}
+
+/* SAUCE PICKER */
+.sauce-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:560px){.sauce-grid{grid-template-columns:1fr}}
+.sauce{cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;transition:all .3s;position:relative}
+.sauce:hover{border-color:var(--chrome);transform:translateY(-2px)}
+.sauce.active{border-color:var(--coral);background:rgba(255,94,79,.08)}
+.sauce-name{font-family:'Bebas Neue',sans-serif;font-size:17px;color:var(--paper);letter-spacing:.04em;line-height:1.1}
+.sauce-desc{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4}
+.sauce.active::after{content:"✓";position:absolute;top:8px;right:10px;color:var(--coral);font-size:13px;font-weight:700}
+
+/* ADDONS */
+.addons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:560px){.addons{grid-template-columns:1fr 1fr}}
+.add{cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;transition:all .3s;position:relative}
+.add:hover{border-color:var(--chrome)}
+.add.active{border-color:var(--coral);background:rgba(255,94,79,.08)}
+.add-name{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--paper);letter-spacing:.04em;line-height:1.1}
+.add-price{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--coral);letter-spacing:.1em}
+.add.active::after{content:"✓";position:absolute;top:6px;right:8px;color:var(--coral);font-size:11px;font-weight:700}
+
+/* CART SIDEBAR */
+.cart{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:32px;position:sticky;top:100px;display:flex;flex-direction:column;gap:18px}
+.cart h2{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--paper);letter-spacing:.04em;line-height:1;display:flex;justify-content:space-between;align-items:baseline}
+.cart h2 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.cart-pickup{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;background:var(--bg);border-radius:999px;align-self:flex-start;display:flex;align-items:center;gap:6px}
+.cart-pickup::before{content:"●";color:var(--gold)}
+
+.cart-list{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:18px;min-height:180px}
+.cart-empty{padding:32px 16px;text-align:center;color:var(--mute);font-family:'Fraunces',serif;font-style:italic;font-size:15px}
+.ci{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ci:last-child{border-bottom:none}
+.ci-info{flex:1;display:flex;flex-direction:column;gap:2px}
+.ci-name{font-size:13.5px;font-weight:500;line-height:1.2;color:var(--paper)}
+.ci-meta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.ci-price{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.04em;color:var(--coral);text-align:right;min-width:54px}
+
+.totals{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px}
+.tot-row{display:flex;justify-content:space-between;color:var(--chrome)}
+.tot-row.grand{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.04em;padding-top:10px;border-top:1px solid var(--line);margin-top:6px;color:var(--paper);align-items:baseline}
+.tot-row.grand span:last-child{color:var(--coral)}
+.tot-row .note{font-size:11px;color:var(--mute);font-style:italic}
+
+.cart-btn{width:100%;margin-top:18px;padding:18px;background:var(--coral);color:var(--bg);border-radius:14px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .3s}
+.cart-btn:hover:not(:disabled){background:var(--paper);transform:translateY(-2px)}
+.cart-btn:disabled{opacity:.4;cursor:not-allowed}
+.cart-btn svg{width:16px;height:16px}
+
+/* CONFIRM MODAL */
+.confirm{position:fixed;inset:0;background:rgba(10,24,32,.85);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+.confirm.show{display:flex;animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.confirm-card{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:48px;max-width:520px;text-align:center;position:relative;animation:popIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.confirm-icon{width:84px;height:84px;border-radius:50%;background:var(--good);color:var(--bg);display:grid;place-items:center;margin:0 auto 24px;animation:bouncePop .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes bouncePop{0%{transform:scale(0)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.confirm-icon svg{width:40px;height:40px}
+.confirm-card h2{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--paper);letter-spacing:.04em;margin-bottom:10px}
+.confirm-card h2 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.confirm-card .lead{font-family:'Fraunces',serif;font-size:17px;color:var(--chrome);line-height:1.45;opacity:.9}
+.confirm-eta{background:var(--bg);border-radius:14px;padding:18px;margin-top:24px;display:flex;justify-content:space-around;text-align:left;gap:14px}
+.confirm-eta div{display:flex;flex-direction:column}
+.confirm-eta .k{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mute);letter-spacing:.16em;text-transform:uppercase}
+.confirm-eta .v{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--paper);margin-top:4px}
+.confirm-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--coral);margin-top:18px;letter-spacing:.16em}
+.confirm-card .close{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.confirm-card .close::before,.confirm-card .close::after{content:"";position:absolute;width:14px;height:1.5px;background:var(--chrome)}
+.confirm-card .close::before{transform:rotate(45deg)}.confirm-card .close::after{transform:rotate(-45deg)}
+
+/* FOOTER */
+footer{background:#04101a;color:var(--chrome);padding:80px 0 36px;border-top:1px solid var(--line);position:relative;z-index:2}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:50px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--paper);letter-spacing:.04em;line-height:.92}
+.foot-brand .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;display:block;font-size:.7em;line-height:.9;margin-top:2px}
+.foot-brand small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.foot-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--coral);margin-bottom:18px;text-transform:uppercase}
+.foot-h{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.14em;margin-bottom:18px;color:var(--coral)}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+footer ul a{font-size:14px;color:var(--mute);transition:color .25s}
+footer ul a:hover{color:var(--chrome)}
+.foot-bottom{padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.foot-bottom small{font-size:11.5px;color:var(--mute);font-family:'JetBrains Mono',monospace}
+.foot-soc{display:flex;gap:10px}
+.foot-soc a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .3s}
+.foot-soc a:hover{background:var(--coral);border-color:var(--coral);color:var(--bg)}
+.foot-soc svg{width:16px;height:16px}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:translateY(0)}
+.scroll-prog{position:fixed;top:0;left:0;height:2px;background:var(--coral);width:0;z-index:60;transition:width .1s}
+</style>
+</head>
+<body>
+
+<div class="scroll-prog" id="prog"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-row">
+    <a href="index.html" class="brand"><span class="brand-mark">SM</span><span class="brand-text">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY</small></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" data-en="Home" data-es="Inicio">Home</a>
+      <a href="menu.html" data-en="Menu" data-es="Menú">Menu</a>
+      <a href="boil-builder.html" class="active" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</a>
+      <a href="events.html" data-en="Events" data-es="Eventos">Events</a>
+      <a href="contact.html" data-en="Visit" data-es="Visita">Visit</a>
+    </div>
+    <div class="nav-side">
+      <div class="lang-toggle" id="lang"><button data-lang="en" class="active">EN</button><button data-lang="es">ES</button></div>
+      <a href="contact.html" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+        <span data-en="Reserve" data-es="Reservar">Reserve</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HEAD -->
+<header class="head">
+  <div class="wrap">
+    <span class="eyebrow reveal" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</span>
+    <h1 class="reveal"><span data-en="One pot." data-es="Una olla.">One pot.</span> <span class="ed" data-en="Your call." data-es="Tu decisión.">Your call.</span></h1>
+    <p class="sub reveal" data-en="Pick your spice. Pick your proteins by the pound. Pick a sauce. Add the egg and the corn. We boil it the second you confirm." data-es="Elige el picante. Elige los mariscos por libra. Elige una salsa. Suma el huevo y el elote. Lo cocemos en cuanto confirmas.">Pick your spice. Pick your proteins by the pound. Pick a sauce. Add the egg and the corn. We boil it the second you confirm.</p>
+  </div>
+</header>
+
+<!-- STEPS -->
+<div class="steps-bar">
+  <div class="wrap">
+    <div class="steps" id="steps">
+      <div class="step active" data-step="1"><span class="step-num">1</span><span class="step-lab" data-en="Spice" data-es="Picante">Spice</span></div>
+      <div class="step" data-step="2"><span class="step-num">2</span><span class="step-lab" data-en="Proteins" data-es="Mariscos">Proteins</span></div>
+      <div class="step" data-step="3"><span class="step-num">3</span><span class="step-lab" data-en="Sauce" data-es="Salsa">Sauce</span></div>
+      <div class="step" data-step="4"><span class="step-num">4</span><span class="step-lab" data-en="Add-ons" data-es="Extras">Add-ons</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<section class="bb-main">
+  <div class="wrap bb-grid">
+
+    <div class="bb-card">
+
+      <!-- SPICE -->
+      <div class="f-section" id="sec1">
+        <h3><span class="num">1</span> <span data-en="Pick your" data-es="Elige tu">Pick your</span> <span class="ed" data-en="spice." data-es="picante.">spice.</span></h3>
+        <p class="lede" data-en="Mild is for the table. Medium is the house. Hot is for the regulars." data-es="Mild para la mesa. Medium la casa. Hot para los regulars.">Mild is for the table. Medium is the house. Hot is for the regulars.</p>
+        <div class="spice-grid">
+          <div class="spice mild" data-spice="mild"><div class="spice-icon">🟢</div><span class="lvl">Mild</span><div class="desc" data-en="Garlic butter forward" data-es="Mantequilla de ajo">Garlic butter forward</div></div>
+          <div class="spice med" data-spice="medium"><div class="spice-icon">🟡</div><span class="lvl">Medium</span><div class="desc" data-en="The house standard" data-es="Estándar de la casa">The house standard</div></div>
+          <div class="spice hot" data-spice="hot"><div class="spice-icon">🔥</div><span class="lvl">Hot</span><div class="desc" data-en="Eyes will water" data-es="Los ojos lagrimean">Eyes will water</div></div>
+        </div>
+      </div>
+
+      <!-- PROTEINS -->
+      <div class="f-section" id="sec2">
+        <h3><span class="num">2</span> <span data-en="Pick your" data-es="Elige tus">Pick your</span> <span class="ed" data-en="proteins." data-es="mariscos.">proteins.</span></h3>
+        <p class="lede" data-en="By the pound. As many as you want. Stack the cart." data-es="Por libra. Las que quieras. Llena el carrito.">By the pound. As many as you want. Stack the cart.</p>
+        <div class="proteins" id="proteins">
+          <div class="prot" data-id="crab" data-name="Snow Crab Legs" data-price="38" data-unit="lb">
+            <div class="prot-info"><span class="prot-name">Snow Crab Legs</span><span class="prot-meta"><span class="pr">$38</span> / LB</span></div>
+            <div class="qty"><button data-d="-1" disabled>−</button><span class="q">0</span><button data-d="1">+</button></div>
+          </div>
+          <div class="prot" data-id="shrimp" data-name="Shrimp" data-price="23" data-unit="lb">
+            <div class="prot-info"><span class="prot-name">Shrimp <span style="color:var(--mute);font-size:.7em">· headless</span></span><span class="prot-meta"><span class="pr">$23</span> / LB</span></div>
+            <div class="qty"><button data-d="-1" disabled>−</button><span class="q">0</span><button data-d="1">+</button></div>
+          </div>
+          <div class="prot" data-id="lobster" data-name="Lobster Tail" data-price="30" data-unit="ea">
+            <div class="prot-info"><span class="prot-name">Lobster Tail <span style="color:var(--mute);font-size:.7em">· 6–8oz</span></span><span class="prot-meta"><span class="pr">$30</span> EA</span></div>
+            <div class="qty"><button data-d="-1" disabled>−</button><span class="q">0</span><button data-d="1">+</button></div>
+          </div>
+          <div class="prot" data-id="mussels" data-name="Mussels" data-price="17" data-unit="lb">
+            <div class="prot-info"><span class="prot-name">Mussels</span><span class="prot-meta"><span class="pr">$17</span> / LB</span></div>
+            <div class="qty"><button data-d="-1" disabled>−</button><span class="q">0</span><button data-d="1">+</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAUCE -->
+      <div class="f-section" id="sec3">
+        <h3><span class="num">3</span> <span data-en="Pick a" data-es="Elige tu">Pick a</span> <span class="ed" data-en="sauce." data-es="salsa.">sauce.</span></h3>
+        <p class="lede" data-en="All three are free. Pick one — we'll bring the others on the side." data-es="Las tres son gratis. Elige una — las otras vienen al lado.">All three are free. Pick one — we'll bring the others on the side.</p>
+        <div class="sauce-grid" id="sauces">
+          <div class="sauce" data-sauce="original"><span class="sauce-name" data-en="Original Butter" data-es="Mantequilla Original">Original Butter</span><div class="sauce-desc" data-en="Clean. Light. Crowd-pleaser." data-es="Limpia, suave, para todos.">Clean. Light. Crowd-pleaser.</div></div>
+          <div class="sauce" data-sauce="garlic"><span class="sauce-name" data-en="Garlic Butter" data-es="Mantequilla de Ajo">Garlic Butter</span><div class="sauce-desc" data-en="Confited garlic. The standard." data-es="Ajo confitado. El estándar.">Confited garlic. The standard.</div></div>
+          <div class="sauce" data-sauce="mania"><span class="sauce-name">Mania's Special</span><div class="sauce-desc" data-en="Spicy. Smoky. Cult." data-es="Picante. Ahumada. De culto.">Spicy. Smoky. Cult.</div></div>
+        </div>
+      </div>
+
+      <!-- ADD-ONS -->
+      <div class="f-section" id="sec4">
+        <h3><span class="num">4</span> <span data-en="Stack on" data-es="Suma">Stack on</span> <span class="ed" data-en="add-ons." data-es="extras.">add-ons.</span></h3>
+        <p class="lede" data-en="The egg is the move. The ramen is the upgrade." data-es="El huevo es clave. El ramen es upgrade.">The egg is the move. The ramen is the upgrade.</p>
+        <div class="addons" id="addons">
+          <div class="add" data-id="sausage" data-name="Andouille Sausage" data-price="6"><span class="add-name" data-en="Andouille" data-es="Andouille">Andouille</span><span class="add-price">+$6</span></div>
+          <div class="add" data-id="turkey" data-name="Turkey Sausage" data-price="6"><span class="add-name" data-en="Turkey sausage" data-es="Chorizo de Pavo">Turkey sausage</span><span class="add-price">+$6</span></div>
+          <div class="add" data-id="egg" data-name="Hard Boiled Egg" data-price="4"><span class="add-name" data-en="Hard egg" data-es="Huevo duro">Hard egg</span><span class="add-price">+$4</span></div>
+          <div class="add" data-id="broccoli" data-name="Broccoli" data-price="5"><span class="add-name" data-en="Broccoli" data-es="Brócoli">Broccoli</span><span class="add-price">+$5</span></div>
+          <div class="add" data-id="potato" data-name="Potato" data-price="3"><span class="add-name" data-en="Potato" data-es="Papa">Potato</span><span class="add-price">+$3</span></div>
+          <div class="add" data-id="corn" data-name="Corn" data-price="4"><span class="add-name" data-en="Corn" data-es="Elote">Corn</span><span class="add-price">+$4</span></div>
+          <div class="add" data-id="ramen" data-name="Ramen" data-price="6"><span class="add-name">Ramen</span><span class="add-price">+$6</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <aside class="cart">
+      <h2><span data-en="Your" data-es="Tu">Your</span> <span class="ed" data-en="boil." data-es="boil.">boil.</span></h2>
+      <span class="cart-pickup" data-en="Built to order · ~25 min" data-es="A la orden · ~25 min">Built to order · ~25 min</span>
+
+      <div class="cart-list" id="cartList">
+        <div class="cart-empty" data-en="Pick a spice level and a protein to start." data-es="Elige picante y un marisco para empezar.">Pick a spice level and a protein to start.</div>
+      </div>
+
+      <div class="totals">
+        <div class="tot-row"><span data-en="Subtotal" data-es="Subtotal">Subtotal</span><span id="subt">$0.00</span></div>
+        <div class="tot-row"><span data-en="Sales tax · 8.625%" data-es="Impuesto · 8.625%">Sales tax · 8.625%</span><span id="tax">$0.00</span></div>
+        <div class="tot-row"><span data-en="Gratuity · 20%" data-es="Propina · 20%">Gratuity · 20%</span><span id="grat">$0.00</span></div>
+        <div class="tot-row grand"><span data-en="Total" data-es="Total">Total</span><span id="grand">$0.00</span></div>
+        <div class="note" data-en="Final pricing at the table. Boils non-refundable." data-es="Precio final en la mesa. Boils no son reembolsables.">Final pricing at the table. Boils non-refundable.</div>
+      </div>
+
+      <button class="cart-btn" id="reserveBtn" disabled>
+        <span data-en="Reserve this boil" data-es="Reservar este boil">Reserve this boil</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </aside>
+
+  </div>
+</section>
+
+<!-- CONFIRM -->
+<div class="confirm" id="confirm">
+  <div class="confirm-card">
+    <button class="close" id="closeConfirm" aria-label="Close"></button>
+    <div class="confirm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+    <h2><span data-en="Boil" data-es="Boil">Boil</span> <span class="ed" data-en="reserved." data-es="reservado.">reserved.</span></h2>
+    <p class="lead" data-en="Walk in any time tonight and ask for your confirmation number. We'll start the pot when you sit." data-es="Llega esta noche y pide tu número de confirmación. Empezamos la olla cuando te sientes.">Walk in any time tonight and ask for your confirmation number. We'll start the pot when you sit.</p>
+    <div class="confirm-eta">
+      <div><span class="k" data-en="Spice" data-es="Picante">Spice</span><span class="v" id="confSpice">Medium</span></div>
+      <div><span class="k" data-en="Items" data-es="Ítems">Items</span><span class="v" id="confItems">3</span></div>
+      <div><span class="k" data-en="Total" data-es="Total">Total</span><span class="v" id="confTot">$0</span></div>
+    </div>
+    <div class="confirm-num" id="confNum">SMB-0000</div>
+    <p style="font-size:12px;color:var(--mute);font-style:italic;margin-top:18px" data-en="Demo reservation. No real charge — but the boil is real." data-es="Reserva demo. Sin cobro real — pero el boil es real.">Demo reservation. No real charge — but the boil is real.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-tag" data-en="Seafood · Brunch · Beats" data-es="Mariscos · Brunch · Beats">Seafood · Brunch · Beats</span>
+        <div class="foot-brand">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY · EST 2021</small></div>
+      </div>
+      <div><h4 class="foot-h" data-en="Visit" data-es="Visita">Visit</h4><ul><li>234 Merrick Rd</li><li>Oceanside, NY 11572</li><li><a href="tel:+15166152197">(516) 615-2197</a></li></ul></div>
+      <div><h4 class="foot-h" data-en="Hours" data-es="Horario">Hours</h4><ul><li data-en="Mon · Closed" data-es="Lun · Cerrado">Mon · Closed</li><li data-en="Tue–Sun · 4pm – late" data-es="Mar–Dom · 4pm – tarde">Tue–Sun · 4pm – late</li></ul></div>
+      <div><h4 class="foot-h" data-en="Explore" data-es="Explorar">Explore</h4><ul><li><a href="menu.html" data-en="Full Menu" data-es="Menú">Full Menu</a></li><li><a href="events.html" data-en="Events" data-es="Eventos">Events</a></li><li><a href="contact.html" data-en="Reservations" data-es="Reservas">Reservations</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <small>© 2026 Seafood Mania Boil · 20% gratuity added to all parties · 90-min seating</small>
+      <div class="foot-soc">
+        <a href="https://instagram.com/seafoodmaniaboil" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://maps.google.com" aria-label="Maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        <a href="tel:+15166152197" aria-label="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);const sc=document.documentElement,max=sc.scrollHeight-sc.clientHeight;document.getElementById('prog').style.width=(window.scrollY/max*100)+'%'});
+document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+
+const LANG_KEY='sm_lang';
+document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.enOrig=el.innerHTML});
+function setLangHTML(l){document.body.classList.toggle('es',l==='es');document.querySelectorAll('[data-en]').forEach(el=>{if(l==='es'&&el.dataset.es)el.innerHTML=el.dataset.es;else if(el.dataset.enOrig)el.innerHTML=el.dataset.enOrig});document.documentElement.lang=l;document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));document.getElementById('lang').classList.toggle('es',l==='es');localStorage.setItem(LANG_KEY,l)}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLangHTML(b.dataset.lang)));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ============ STATE ============
+const STATE={spice:null,proteins:{},sauce:null,addons:new Set()};
+
+// SPICE
+document.querySelectorAll('.spice').forEach(s=>s.addEventListener('click',()=>{
+  document.querySelectorAll('.spice').forEach(x=>x.classList.remove('active'));
+  s.classList.add('active');
+  STATE.spice=s.dataset.spice;
+  setStep(2);
+  render();
+}));
+
+// PROTEINS
+document.querySelectorAll('.prot').forEach(p=>{
+  const id=p.dataset.id;
+  const minus=p.querySelector('[data-d="-1"]');
+  const plus=p.querySelector('[data-d="1"]');
+  const qSpan=p.querySelector('.q');
+  function update(d){
+    const cur=STATE.proteins[id]||0;
+    const next=Math.max(0,cur+d);
+    if(next===0)delete STATE.proteins[id];
+    else STATE.proteins[id]=next;
+    qSpan.textContent=next;
+    minus.disabled=next===0;
+    p.classList.toggle('has-qty',next>0);
+    if(Object.keys(STATE.proteins).length>0)setStep(3);
+    render();
+  }
+  minus.addEventListener('click',()=>update(-1));
+  plus.addEventListener('click',()=>update(1));
+});
+
+// SAUCE
+document.querySelectorAll('.sauce').forEach(s=>s.addEventListener('click',()=>{
+  document.querySelectorAll('.sauce').forEach(x=>x.classList.remove('active'));
+  s.classList.add('active');
+  STATE.sauce=s.dataset.sauce;
+  setStep(4);
+  render();
+}));
+
+// ADDONS
+document.querySelectorAll('.add').forEach(a=>a.addEventListener('click',()=>{
+  const id=a.dataset.id;
+  if(STATE.addons.has(id)){STATE.addons.delete(id);a.classList.remove('active')}
+  else{STATE.addons.add(id);a.classList.add('active')}
+  render();
+}));
+
+// STEPS
+function setStep(n){
+  document.querySelectorAll('.step').forEach(s=>{
+    const i=parseInt(s.dataset.step,10);
+    s.classList.toggle('done',i<n);
+    s.classList.toggle('active',i===n);
+  });
+}
+
+// PRICE LOOKUP
+const PROT_DATA={
+  crab:{name:'Snow Crab Legs',price:38,unit:'lb'},
+  shrimp:{name:'Shrimp',price:23,unit:'lb'},
+  lobster:{name:'Lobster Tail',price:30,unit:'ea'},
+  mussels:{name:'Mussels',price:17,unit:'lb'}
+};
+const ADD_DATA={
+  sausage:{name:'Andouille Sausage',price:6},
+  turkey:{name:'Turkey Sausage',price:6},
+  egg:{name:'Hard Boiled Egg',price:4},
+  broccoli:{name:'Broccoli',price:5},
+  potato:{name:'Potato',price:3},
+  corn:{name:'Corn',price:4},
+  ramen:{name:'Ramen',price:6}
+};
+const SAUCE_DATA={
+  original:'Original Butter',
+  garlic:'Garlic Butter',
+  mania:"Mania's Special"
+};
+const SPICE_LABEL={mild:'Mild',medium:'Medium',hot:'Hot'};
+
+// RENDER
+function render(){
+  const list=document.getElementById('cartList');
+  const items=[];
+  let sub=0;
+
+  if(STATE.spice){items.push({name:`Spice level · ${SPICE_LABEL[STATE.spice]}`,meta:STATE.spice==='hot'?'Eyes will water':'House standard',price:0})}
+
+  Object.entries(STATE.proteins).forEach(([id,qty])=>{
+    const p=PROT_DATA[id];
+    const lineTot=p.price*qty;
+    sub+=lineTot;
+    items.push({name:`${qty} × ${p.name}`,meta:`${p.unit==='lb'?qty+' lb':qty+' tail'+(qty>1?'s':'')} · $${p.price}/${p.unit}`,price:lineTot});
+  });
+
+  if(STATE.sauce){items.push({name:`Sauce · ${SAUCE_DATA[STATE.sauce]}`,meta:'Included',price:0})}
+
+  STATE.addons.forEach(id=>{
+    const a=ADD_DATA[id];
+    sub+=a.price;
+    items.push({name:a.name,meta:'Add-on',price:a.price});
+  });
+
+  if(items.length===0){
+    list.innerHTML='<div class="cart-empty">Pick a spice level and a protein to start.</div>';
+  }else{
+    list.innerHTML=items.map(i=>`
+      <div class="ci">
+        <div class="ci-info"><span class="ci-name">${i.name}</span>${i.meta?'<span class="ci-meta">'+i.meta+'</span>':''}</div>
+        <span class="ci-price">${i.price>0?'$'+i.price.toFixed(2):'—'}</span>
+      </div>
+    `).join('');
+  }
+
+  const tax=sub*0.08625;
+  const grat=sub*0.2;
+  const tot=sub+tax+grat;
+  document.getElementById('subt').textContent='$'+sub.toFixed(2);
+  document.getElementById('tax').textContent='$'+tax.toFixed(2);
+  document.getElementById('grat').textContent='$'+grat.toFixed(2);
+  document.getElementById('grand').textContent='$'+tot.toFixed(2);
+
+  const ready=STATE.spice&&Object.keys(STATE.proteins).length>0&&STATE.sauce;
+  document.getElementById('reserveBtn').disabled=!ready;
+}
+
+// RESERVE
+document.getElementById('reserveBtn').addEventListener('click',()=>{
+  const items=Object.values(STATE.proteins).reduce((a,b)=>a+b,0)+STATE.addons.size;
+  document.getElementById('confSpice').textContent=SPICE_LABEL[STATE.spice]||'—';
+  document.getElementById('confItems').textContent=items;
+  document.getElementById('confTot').textContent=document.getElementById('grand').textContent;
+  document.getElementById('confNum').textContent='SMB-'+String(Math.floor(Math.random()*9000)+1000);
+  document.getElementById('confirm').classList.add('show');
+});
+document.getElementById('closeConfirm').addEventListener('click',()=>document.getElementById('confirm').classList.remove('show'));
+document.getElementById('confirm').addEventListener('click',e=>{if(e.target.id==='confirm')e.currentTarget.classList.remove('show')});
+
+setLangHTML(localStorage.getItem(LANG_KEY)||'en');
+render();
+</script>
+</body>
+</html>

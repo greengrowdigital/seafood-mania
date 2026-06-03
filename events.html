@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Events — Seafood Mania · Oceanside, NY</title>
+<meta name="description" content="$2 Tuesday with DJ Chris Dollar, Mid-Week Mania (R&amp;B Jazz Night), Island Thursdays with DJ Silk, BOGO Fri/Sat. Weekly DJ nights and specials."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,30..150,0..1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1820'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='central' font-family='Bebas Neue, Impact, sans-serif' font-size='34' fill='%23ff5e4f' font-weight='700'%3ESM%3C/text%3E%3C/svg%3E"/>
+<style>
+:root{--bg:#0a1820;--bg-2:#112832;--bg-3:#1a3a45;--line:#1f3e4a;--paper:#f7eed8;--paper-2:#ede0c2;--chrome:#e8e0c8;--mute:#8a9aa5;--coral:#ff5e4f;--coral-deep:#c4392c;--aqua:#2dd4bf;--gold:#d9a441;--ink:#0a1820}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--chrome);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:radial-gradient(1200px 600px at 12% -10%,rgba(255,94,79,.12),transparent 60%),radial-gradient(900px 500px at 92% 110%,rgba(45,212,191,.08),transparent 60%),var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+@media (max-width:680px){.wrap{padding:0 22px}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;backdrop-filter:blur(14px);background:rgba(10,24,32,.75);border-bottom:1px solid var(--line);transition:padding .3s}
+.nav.scrolled{padding:12px 0;background:rgba(10,24,32,.94)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--paper)}
+.brand-mark{width:44px;height:44px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;color:var(--bg);box-shadow:0 0 0 1px var(--bg-2),0 8px 24px -8px var(--coral)}
+.brand-text{display:flex;flex-direction:column;line-height:.92;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em}
+.brand-text .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:500;font-size:.72em;display:block;line-height:.85;margin-top:1px;letter-spacing:0}
+.brand-text small{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--mute);letter-spacing:.16em;margin-top:3px;text-transform:uppercase}
+.nav-links{display:flex;gap:30px;align-items:center;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.12em}
+.nav-links a{position:relative;padding:6px 0;color:var(--chrome);transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--paper)}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--coral);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-side{display:flex;align-items:center;gap:14px}
+.lang-toggle{display:flex;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:3px;position:relative;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.12em}
+.lang-toggle button{padding:6px 12px;border-radius:999px;color:var(--mute);transition:color .3s;position:relative;z-index:2}
+.lang-toggle button.active{color:var(--bg)}
+.lang-toggle::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--coral);border-radius:999px;transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:1}
+.lang-toggle.es::before{transform:translateX(100%)}
+.nav-cta,.nav-links a.nav-cta{background:var(--coral);color:var(--bg) !important;padding:11px 18px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all .3s}
+.nav-cta:hover{background:var(--paper);transform:translateY(-1px)}
+.nav-cta::after{display:none !important}
+.nav-toggle{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);align-items:center;justify-content:center}
+.nav-toggle span{display:block;width:18px;height:1.5px;background:var(--paper);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--paper)}
+.nav-toggle span::before{top:-5px}
+.nav-toggle span::after{top:5px}
+@media (max-width:1100px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line);align-items:flex-start}.nav-links.open{display:flex}.nav-toggle{display:inline-flex}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--coral);text-transform:uppercase}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--coral);border-radius:50%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:14px;transition:all .35s}
+.btn svg{width:14px;height:14px}
+.btn-primary{background:var(--coral);color:var(--bg)}
+.btn-primary:hover{background:var(--paper);transform:translateY(-2px)}
+.btn-line{border:1.5px solid var(--chrome);color:var(--chrome)}
+.btn-line:hover{background:var(--chrome);color:var(--bg)}
+
+/* HEAD */
+.head{padding:160px 0 60px;position:relative;z-index:2;text-align:center}
+.head h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,11vw,180px);line-height:.86;color:var(--paper);margin-top:24px}
+.head h1 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;font-size:.95em}
+.head .sub{font-family:'Fraunces',serif;font-size:21px;color:var(--chrome);max-width:680px;margin:24px auto 0;line-height:1.5;opacity:.85}
+
+/* WEEKLY GRID */
+.week{padding:80px 0;position:relative;z-index:2}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+@media (max-width:1200px){.week-grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:820px){.week-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.week-grid{grid-template-columns:1fr}}
+
+.day{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .4s,transform .4s;min-height:240px}
+.day:hover{border-color:var(--coral);transform:translateY(-4px)}
+.day.closed{opacity:.45}
+.day-name{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.day-title{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--paper);letter-spacing:.04em;line-height:1.05}
+.day-title .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;display:block}
+.day-time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-top:auto}
+.day-bullets{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.day-bullet{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;color:var(--chrome);opacity:.85;line-height:1.4}
+.day-bullet::before{content:"●";color:var(--coral);font-size:8px;margin-top:6px}
+.day.closed .day-bullet,.day.closed .day-time{display:none}
+.day.closed .day-title{color:var(--mute)}
+
+/* FEATURED EVENTS */
+.feat{padding:120px 0;position:relative;z-index:2;background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat-head{margin-bottom:64px;display:grid;grid-template-columns:1.3fr 1.7fr;gap:60px;align-items:end}
+@media (max-width:900px){.feat-head{grid-template-columns:1fr;gap:24px}}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,6.5vw,108px);line-height:.86;color:var(--paper)}
+.s-title .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.s-lede{font-family:'Fraunces',serif;font-size:21px;line-height:1.5;color:var(--chrome);opacity:.85}
+
+.evt-stack{display:flex;flex-direction:column;gap:24px}
+.evt-row{display:grid;grid-template-columns:240px 1fr auto;gap:36px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px;transition:border-color .4s,transform .4s}
+.evt-row:hover{border-color:var(--coral);transform:translateY(-3px)}
+@media (max-width:900px){.evt-row{grid-template-columns:1fr;gap:18px}}
+.evt-when{display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);padding-right:24px}
+@media (max-width:900px){.evt-when{border-right:none;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:14px}}
+.evt-when .d{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--paper);letter-spacing:.04em;line-height:.95}
+.evt-when .d .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.evt-when .t{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+.evt-when .n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.evt-content h3{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--paper);letter-spacing:.04em;line-height:1.05}
+.evt-content h3 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.evt-content p{font-family:'Fraunces',serif;font-size:16.5px;line-height:1.55;color:var(--chrome);margin-top:10px;opacity:.85}
+.evt-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.evt-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--coral);text-transform:uppercase;padding:5px 12px;border-radius:999px;background:rgba(255,94,79,.08);border:1px solid var(--coral)}
+.evt-tag.gold{color:var(--gold);background:rgba(217,164,65,.08);border-color:var(--gold)}
+.evt-tag.aqua{color:var(--aqua);background:rgba(45,212,191,.08);border-color:var(--aqua)}
+
+/* DJ ROSTER */
+.djs{padding:130px 0;position:relative;z-index:2}
+.djs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media (max-width:900px){.djs-grid{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}}
+.dj{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .4s,transform .4s}
+.dj:hover{border-color:var(--coral);transform:translateY(-4px)}
+.dj-img{aspect-ratio:1/1;overflow:hidden;position:relative}
+.dj-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:transform .8s,filter .3s}
+.dj:hover .dj-img img{transform:scale(1.06);filter:saturate(1)}
+.dj-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,24,32,.7))}
+.dj-day{position:absolute;top:18px;left:18px;font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--coral);padding:5px 12px;border:1px solid var(--coral);border-radius:999px;background:rgba(10,24,32,.5);backdrop-filter:blur(4px);z-index:2}
+.dj-day.aqua{color:var(--aqua);border-color:var(--aqua)}
+.dj-day.gold{color:var(--gold);border-color:var(--gold)}
+.dj-body{padding:24px 22px;display:flex;flex-direction:column;gap:6px}
+.dj-name{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--paper);letter-spacing:.04em;line-height:1}
+.dj-genre{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+.dj-desc{font-size:13.5px;color:var(--chrome);opacity:.85;line-height:1.5;margin-top:8px}
+
+/* GALLERY */
+.gal{padding:120px 0;background:var(--bg-2);border-top:1px solid var(--line)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+@media (max-width:820px){.gal-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+.gal-tile{aspect-ratio:1;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--bg);position:relative;transition:transform .3s}
+.gal-tile:hover{transform:scale(1.03);z-index:3}
+.gal-tile img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .3s;filter:saturate(.8)}
+.gal-tile:hover img{transform:scale(1.08);filter:saturate(1)}
+
+/* CTA */
+.cta-band{padding:80px 0;background:var(--coral);color:var(--bg);position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 90% 50%,rgba(10,24,32,.2),transparent 60%);pointer-events:none}
+.cta-band .wrap{position:relative;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.cta-band h3{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,72px);line-height:.92;max-width:760px}
+.cta-band h3 .ed{font-family:'Fraunces',serif;font-style:italic;font-weight:400}
+.cta-band .btn{background:var(--bg);color:var(--paper);font-size:16px;padding:18px 30px}
+.cta-band .btn:hover{background:var(--paper);color:var(--bg)}
+
+/* FOOTER */
+footer{background:#04101a;color:var(--chrome);padding:80px 0 36px;border-top:1px solid var(--line);position:relative;z-index:2}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:50px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--paper);letter-spacing:.04em;line-height:.92}
+.foot-brand .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;display:block;font-size:.7em;line-height:.9;margin-top:2px}
+.foot-brand small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.foot-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--coral);margin-bottom:18px;text-transform:uppercase}
+.foot-h{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.14em;margin-bottom:18px;color:var(--coral)}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+footer ul a{font-size:14px;color:var(--mute);transition:color .25s}
+footer ul a:hover{color:var(--chrome)}
+.foot-bottom{padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.foot-bottom small{font-size:11.5px;color:var(--mute);font-family:'JetBrains Mono',monospace}
+.foot-soc{display:flex;gap:10px}
+.foot-soc a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .3s}
+.foot-soc a:hover{background:var(--coral);border-color:var(--coral);color:var(--bg)}
+.foot-soc svg{width:16px;height:16px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:translateY(0)}
+.stagger > *{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.stagger.in > *{opacity:1;transform:translateY(0)}
+.stagger.in > *:nth-child(2){transition-delay:.06s}
+.stagger.in > *:nth-child(3){transition-delay:.12s}
+.stagger.in > *:nth-child(4){transition-delay:.18s}
+.stagger.in > *:nth-child(5){transition-delay:.24s}
+.stagger.in > *:nth-child(6){transition-delay:.3s}
+.stagger.in > *:nth-child(7){transition-delay:.36s}
+.scroll-prog{position:fixed;top:0;left:0;height:2px;background:var(--coral);width:0;z-index:60;transition:width .1s}
+</style>
+</head>
+<body>
+
+<div class="scroll-prog" id="prog"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-row">
+    <a href="index.html" class="brand"><span class="brand-mark">SM</span><span class="brand-text">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY</small></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" data-en="Home" data-es="Inicio">Home</a>
+      <a href="menu.html" data-en="Menu" data-es="Menú">Menu</a>
+      <a href="boil-builder.html" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</a>
+      <a href="events.html" class="active" data-en="Events" data-es="Eventos">Events</a>
+      <a href="contact.html" data-en="Visit" data-es="Visita">Visit</a>
+    </div>
+    <div class="nav-side">
+      <div class="lang-toggle" id="lang"><button data-lang="en" class="active">EN</button><button data-lang="es">ES</button></div>
+      <a href="contact.html" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+        <span data-en="Reserve" data-es="Reservar">Reserve</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HEAD -->
+<header class="head">
+  <div class="wrap">
+    <span class="eyebrow reveal" data-en="What's On" data-es="Qué hay">What's On</span>
+    <h1 class="reveal"><span data-en="A different" data-es="Una noche">A different</span><br><span class="ed" data-en="night, every night." data-es="diferente, cada noche.">night, every night.</span></h1>
+    <p class="sub reveal" data-en="The kitchen runs the same all week. The room? Not even close. $2 tacos Tuesday, R&amp;B Jazz Wednesday, DJ Silk for Island Thursday, BOGO Friday and Saturday. The room turns at 9pm." data-es="La cocina corre igual toda la semana. ¿El salón? Ni cerca. $2 tacos el martes, R&amp;B Jazz el miércoles, DJ Silk para Island Thursday, BOGO viernes y sábado. El salón cambia a las 9pm.">The kitchen runs the same all week. The room? Not even close. $2 tacos Tuesday, R&amp;B Jazz Wednesday, DJ Silk for Island Thursday, BOGO Friday and Saturday. The room turns at 9pm.</p>
+  </div>
+</header>
+
+<!-- WEEKLY -->
+<section class="week">
+  <div class="wrap">
+    <div class="week-grid stagger">
+      <div class="day closed">
+        <span class="day-name">MON</span>
+        <h3 class="day-title" data-en="Closed" data-es="Cerrado">Closed</h3>
+      </div>
+      <div class="day">
+        <span class="day-name">TUE</span>
+        <h3 class="day-title">$2 <span class="ed" data-en="Throwback." data-es="Throwback.">Throwback.</span></h3>
+        <div class="day-bullets">
+          <span class="day-bullet" data-en="$2 mini tacos" data-es="$2 mini tacos">$2 mini tacos</span>
+          <span class="day-bullet" data-en="$2 margaritas" data-es="$2 margaritas">$2 margaritas</span>
+          <span class="day-bullet">$28 crab + shrimp boil</span>
+          <span class="day-bullet">DJ Chris Dollar</span>
+        </div>
+        <span class="day-time">5–7PM HH · LATE NIGHT</span>
+      </div>
+      <div class="day">
+        <span class="day-name">WED</span>
+        <h3 class="day-title">Mid-Week <span class="ed">Mania.</span></h3>
+        <div class="day-bullets">
+          <span class="day-bullet" data-en="All-day happy hour" data-es="Happy hour todo el día">All-day happy hour</span>
+          <span class="day-bullet">$1 wings</span>
+          <span class="day-bullet">$5 martinis</span>
+          <span class="day-bullet">R&amp;B Jazz Night</span>
+        </div>
+        <span class="day-time">OPEN – CLOSE</span>
+      </div>
+      <div class="day">
+        <span class="day-name">THU</span>
+        <h3 class="day-title">Island <span class="ed">Thursdays.</span></h3>
+        <div class="day-bullets">
+          <span class="day-bullet">DJ Silk</span>
+          <span class="day-bullet" data-en="Tropical drinks" data-es="Cocteles tropicales">Tropical drinks</span>
+          <span class="day-bullet">Reggae · Soca · Afrobeats</span>
+          <span class="day-bullet">$28 crab + shrimp boil</span>
+        </div>
+        <span class="day-time">8PM – LATE</span>
+      </div>
+      <div class="day">
+        <span class="day-name">FRI</span>
+        <h3 class="day-title">AYCE + <span class="ed">BOGO.</span></h3>
+        <div class="day-bullets">
+          <span class="day-bullet">All-You-Can-Eat from 5pm</span>
+          <span class="day-bullet" data-en="BOGO 50% on crab/shrimp/mussels" data-es="BOGO 50% en crab/camarón/mejillones">BOGO 50% on crab/shrimp/mussels</span>
+          <span class="day-bullet">Happy Hour 5–7pm</span>
+          <span class="day-bullet" data-en="DJ all night" data-es="DJ toda la noche">DJ all night</span>
+        </div>
+        <span class="day-time">4PM – 1AM</span>
+      </div>
+      <div class="day">
+        <span class="day-name">SAT</span>
+        <h3 class="day-title">BOGO <span class="ed">Saturday.</span></h3>
+        <div class="day-bullets">
+          <span class="day-bullet">BOGO 50% off boils</span>
+          <span class="day-bullet" data-en="Late kitchen until midnight" data-es="Cocina abierta hasta medianoche">Late kitchen until midnight</span>
+          <span class="day-bullet" data-en="DJ Chris Dollar back on the decks" data-es="DJ Chris Dollar de regreso">DJ Chris Dollar back on the decks</span>
+        </div>
+        <span class="day-time">4PM – 1AM</span>
+      </div>
+      <div class="day">
+        <span class="day-name">SUN</span>
+        <h3 class="day-title" data-en="Sunday" data-es="Sunday">Sunday</h3>
+        <div class="day-bullets">
+          <span class="day-bullet" data-en="Brunch from 12pm" data-es="Brunch desde 12pm">Brunch from 12pm</span>
+          <span class="day-bullet" data-en="Family-style boils" data-es="Boils estilo familiar">Family-style boils</span>
+          <span class="day-bullet">Bottomless mimosas $25</span>
+          <span class="day-bullet" data-en="Slow Jam playlist" data-es="Slow Jam playlist">Slow Jam playlist</span>
+        </div>
+        <span class="day-time">12PM – 9PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED EVENTS -->
+<section class="feat">
+  <div class="wrap">
+    <div class="feat-head">
+      <div class="reveal">
+        <span class="eyebrow" data-en="Headline Nights" data-es="Noches Estelares">Headline Nights</span>
+        <h2 class="s-title"><span data-en="The four" data-es="Las cuatro">The four</span><br><span class="ed" data-en="big nights." data-es="grandes noches.">big nights.</span></h2>
+      </div>
+      <p class="s-lede reveal" data-en="Pull-out features for the dates worth circling. Walk-ins welcome, reservations strongly recommended for parties of 4+." data-es="Lo que vale la pena marcar en el calendario. Walk-ins bienvenidos, reservas muy recomendadas para 4+.">Pull-out features for the dates worth circling. Walk-ins welcome, reservations strongly recommended for parties of 4+.</p>
+    </div>
+
+    <div class="evt-stack">
+      <article class="evt-row reveal">
+        <div class="evt-when">
+          <span class="d"><span class="ed">Tue.</span></span>
+          <span class="t">5–7PM HAPPY HOUR</span>
+          <span class="n" data-en="Weekly" data-es="Semanal">Weekly</span>
+        </div>
+        <div class="evt-content">
+          <h3>$2 <span class="ed">Throwback Tuesday.</span></h3>
+          <p data-en="Mini chicken tacos, mini shrimp tacos and margaritas — all $2 each (min. 2). DJ Chris Dollar plays the throwbacks from 8pm. The $28 crab + shrimp boil runs all night, dine in only." data-es="Mini tacos de pollo, mini tacos de camarón y margaritas — todo a $2 (mín. 2). DJ Chris Dollar pone los clásicos desde las 8pm. El boil $28 de crab + camarón corre toda la noche, solo dine-in.">Mini chicken tacos, mini shrimp tacos and margaritas — all $2 each (min. 2). DJ Chris Dollar plays the throwbacks from 8pm. The $28 crab + shrimp boil runs all night, dine in only.</p>
+          <div class="evt-tags">
+            <span class="evt-tag">DJ CHRIS DOLLAR</span>
+            <span class="evt-tag gold">$28 BOIL</span>
+            <span class="evt-tag">DINE IN ONLY</span>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-line" data-en="Reserve" data-es="Reservar">Reserve</a>
+      </article>
+
+      <article class="evt-row reveal">
+        <div class="evt-when">
+          <span class="d">Mid <span class="ed">Week.</span></span>
+          <span class="t">ALL DAY HH</span>
+          <span class="n">WEDNESDAY</span>
+        </div>
+        <div class="evt-content">
+          <h3>R&amp;B Jazz <span class="ed">Night.</span></h3>
+          <p data-en="Happy hour pricing all night long — $5 beers, $10 martinis, $1 wings. Live R&amp;B and Jazz set from 8pm. Karaoke Mannia coming soon to Wednesdays. Bring a date or bring the crew." data-es="Happy hour toda la noche — $5 cervezas, $10 martinis, $1 alitas. Set en vivo de R&amp;B y Jazz desde las 8pm. Karaoke Mannia muy pronto los miércoles. Trae una cita o trae a la banda.">Happy hour pricing all night long — $5 beers, $10 martinis, $1 wings. Live R&amp;B and Jazz set from 8pm. Karaoke Mannia coming soon to Wednesdays. Bring a date or bring the crew.</p>
+          <div class="evt-tags">
+            <span class="evt-tag aqua">R&amp;B JAZZ</span>
+            <span class="evt-tag">$1 WINGS</span>
+            <span class="evt-tag">KARAOKE SOON</span>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-line" data-en="Reserve" data-es="Reservar">Reserve</a>
+      </article>
+
+      <article class="evt-row reveal">
+        <div class="evt-when">
+          <span class="d">Island <span class="ed">Thu.</span></span>
+          <span class="t">8PM – LATE</span>
+          <span class="n">WEEKLY</span>
+        </div>
+        <div class="evt-content">
+          <h3>DJ Silk + <span class="ed">tropicals.</span></h3>
+          <p data-en="DJ Silk on the decks playing Reggae, Soca and Afrobeats. Tropical drink menu drops at 8pm — Mango-Ritas, Mock-Coladas, Mermaid Refreshers. The room turns by 10pm." data-es="DJ Silk en la cabina con Reggae, Soca y Afrobeats. Carta de cocteles tropicales desde las 8pm — Mango-Ritas, Mock-Coladas, Mermaid Refreshers. El salón cambia a las 10pm.">DJ Silk on the decks playing Reggae, Soca and Afrobeats. Tropical drink menu drops at 8pm — Mango-Ritas, Mock-Coladas, Mermaid Refreshers. The room turns by 10pm.</p>
+          <div class="evt-tags">
+            <span class="evt-tag gold">DJ SILK</span>
+            <span class="evt-tag">TROPICAL DRINKS</span>
+            <span class="evt-tag">REGGAE · SOCA</span>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-line" data-en="Reserve" data-es="Reservar">Reserve</a>
+      </article>
+
+      <article class="evt-row reveal">
+        <div class="evt-when">
+          <span class="d">Fri <span class="ed">+</span> Sat.</span>
+          <span class="t">4PM – 1AM</span>
+          <span class="n" data-en="Dine in only" data-es="Solo dine-in">Dine in only</span>
+        </div>
+        <div class="evt-content">
+          <h3>BOGO 50% <span class="ed">Weekends.</span></h3>
+          <p data-en="Buy 1lb of crab, shrimp or mussels — get ½lb of shrimp/clams/mussels at half price. AYCE seafood Friday from 5pm ($80, kids tier from $15). Open until 1am both nights." data-es="Compra 1lb de crab, camarón o mejillones — lleva ½lb de camarón/clams/mejillones al 50%. AYCE de mariscos el viernes desde las 5pm ($80, kids desde $15). Abierto hasta la 1am ambas noches.">Buy 1lb of crab, shrimp or mussels — get ½lb of shrimp/clams/mussels at half price. AYCE seafood Friday from 5pm ($80, kids tier from $15). Open until 1am both nights.</p>
+          <div class="evt-tags">
+            <span class="evt-tag">BOGO 50%</span>
+            <span class="evt-tag gold">AYCE $80</span>
+            <span class="evt-tag">LATE KITCHEN</span>
+          </div>
+        </div>
+        <a href="contact.html" class="btn btn-primary" data-en="Reserve" data-es="Reservar">Reserve</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DJ ROSTER -->
+<section class="djs">
+  <div class="wrap">
+    <div class="feat-head">
+      <div class="reveal">
+        <span class="eyebrow" data-en="The Roster" data-es="El Roster">The Roster</span>
+        <h2 class="s-title"><span data-en="The DJs" data-es="Los DJs">The DJs</span> <span class="ed" data-en="on rotation." data-es="en rotación.">on rotation.</span></h2>
+      </div>
+      <p class="s-lede reveal" data-en="Same three faces every week. They know the room, they know the regulars, they know when to drop the slow jam." data-es="Las mismas tres caras cada semana. Conocen el salón, los regulars, y saben cuándo bajar al slow jam.">Same three faces every week. They know the room, they know the regulars, they know when to drop the slow jam.</p>
+    </div>
+
+    <div class="djs-grid stagger">
+      <article class="dj">
+        <div class="dj-img">
+          <span class="dj-day">TUESDAY · SATURDAY</span>
+          <img src="https://images.unsplash.com/photo-1571266028243-d220bc1d2f0e?auto=format&fit=crop&w=700&q=85" alt="DJ Chris Dollar"/>
+        </div>
+        <div class="dj-body">
+          <span class="dj-name">DJ Chris <span style="font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400">Dollar.</span></span>
+          <span class="dj-genre">90s R&amp;B · HIP HOP · THROWBACKS</span>
+          <p class="dj-desc" data-en="Resident on Tuesdays for the Throwback set. Also closes out Saturday BOGO nights when the kitchen winds down." data-es="Residente del Throwback el martes. También cierra las noches BOGO del sábado cuando la cocina baja el ritmo.">Resident on Tuesdays for the Throwback set. Also closes out Saturday BOGO nights when the kitchen winds down.</p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <div class="dj-img">
+          <span class="dj-day aqua">WEDNESDAY</span>
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=700&q=85" alt="R&amp;B Jazz band"/>
+        </div>
+        <div class="dj-body">
+          <span class="dj-name">The Live <span style="font-family:'Fraunces',serif;font-style:italic;color:var(--aqua);font-weight:400">Band.</span></span>
+          <span class="dj-genre">R&amp;B · NEO-SOUL · LIVE JAZZ</span>
+          <p class="dj-desc" data-en="A rotating live trio every Wednesday. R&amp;B and Jazz only — no covers, all originals plus the standards you know." data-es="Trío en vivo rotativo cada miércoles. Solo R&amp;B y Jazz — sin covers, originales y los standards que conoces.">A rotating live trio every Wednesday. R&amp;B and Jazz only — no covers, all originals plus the standards you know.</p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <div class="dj-img">
+          <span class="dj-day gold">THURSDAY · FRIDAY</span>
+          <img src="https://images.unsplash.com/photo-1571805529673-0f56b922b359?auto=format&fit=crop&w=700&q=85" alt="DJ Silk"/>
+        </div>
+        <div class="dj-body">
+          <span class="dj-name">DJ <span style="font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-weight:400">Silk.</span></span>
+          <span class="dj-genre">REGGAE · SOCA · AFROBEATS</span>
+          <p class="dj-desc" data-en="The Caribbean wing of the roster. Drives Island Thursdays and Fridays — vibes like the beach showed up at the boil pot." data-es="El ala caribeña del roster. Maneja Island Thursdays y los viernes — vibras como si la playa apareciera en la olla de boil.">The Caribbean wing of the roster. Drives Island Thursdays and Fridays — vibes like the beach showed up at the boil pot.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gal">
+  <div class="wrap">
+    <div class="feat-head" style="margin-bottom:0">
+      <div class="reveal">
+        <span class="eyebrow" data-en="Past nights" data-es="Noches pasadas">Past nights</span>
+        <h2 class="s-title" style="margin-top:18px"><span data-en="The" data-es="El">The</span> <span class="ed" data-en="vibe." data-es="vibe.">vibe.</span></h2>
+      </div>
+      <p class="s-lede reveal" data-en="Tagged @seafoodmaniaboil. Tag us next time — we repost." data-es="Tagged @seafoodmaniaboil. Etiquétanos — reposteamos.">Tagged @seafoodmaniaboil. Tag us next time — we repost.</p>
+    </div>
+
+    <div class="gal-grid">
+      <a href="https://instagram.com/seafoodmaniaboil" class="gal-tile" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1606851094291-6efae152bb87?auto=format&fit=crop&w=400&q=80" alt=""/></a>
+      <a href="https://instagram.com/seafoodmaniaboil" class="gal-tile" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=400&q=80" alt=""/></a>
+      <a href="https://instagram.com/seafoodmaniaboil" class="gal-tile" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=400&q=80" alt=""/></a>
+      <a href="https://instagram.com/seafoodmaniaboil" class="gal-tile" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80" alt=""/></a>
+      <a href="https://instagram.com/seafoodmaniaboil" class="gal-tile" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=400&q=80" alt=""/></a>
+      <a href="https://instagram.com/seafoodmaniaboil" class="gal-tile" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1551751299-1b51cab2694c?auto=format&fit=crop&w=400&q=80" alt=""/></a>
+      <a href="https://instagram.com/seafoodmaniaboil" class="gal-tile" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1571805529673-0f56b922b359?auto=format&fit=crop&w=400&q=80" alt=""/></a>
+      <a href="https://instagram.com/seafoodmaniaboil" class="gal-tile" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1571266028243-d220bc1d2f0e?auto=format&fit=crop&w=400&q=80" alt=""/></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="wrap">
+    <h3><span data-en="Big night?" data-es="¿Noche grande?">Big night?</span> <span class="ed" data-en="Lock the table." data-es="Aparta la mesa.">Lock the table.</span></h3>
+    <a href="contact.html" class="btn"><span data-en="Reserve" data-es="Reservar">Reserve</span> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-tag" data-en="Seafood · Brunch · Beats" data-es="Mariscos · Brunch · Beats">Seafood · Brunch · Beats</span>
+        <div class="foot-brand">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY · EST 2021</small></div>
+      </div>
+      <div><h4 class="foot-h" data-en="Visit" data-es="Visita">Visit</h4><ul><li>234 Merrick Rd</li><li>Oceanside, NY 11572</li><li><a href="tel:+15166152197">(516) 615-2197</a></li><li><a href="https://instagram.com/seafoodmaniaboil" target="_blank" rel="noopener">@seafoodmaniaboil</a></li></ul></div>
+      <div><h4 class="foot-h" data-en="Hours" data-es="Horario">Hours</h4><ul><li data-en="Mon · Closed" data-es="Lun · Cerrado">Mon · Closed</li><li data-en="Tue–Thu · 4pm – 11pm" data-es="Mar–Jue · 4pm – 11pm">Tue–Thu · 4pm – 11pm</li><li data-en="Fri–Sat · 4pm – 1am" data-es="Vie–Sáb · 4pm – 1am">Fri–Sat · 4pm – 1am</li><li data-en="Sun Brunch · 12pm – 4pm" data-es="Dom Brunch · 12pm – 4pm">Sun Brunch · 12pm – 4pm</li></ul></div>
+      <div><h4 class="foot-h" data-en="Explore" data-es="Explorar">Explore</h4><ul><li><a href="menu.html" data-en="Full Menu" data-es="Menú Completo">Full Menu</a></li><li><a href="boil-builder.html" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</a></li><li><a href="events.html" data-en="Events" data-es="Eventos">Events</a></li><li><a href="contact.html" data-en="Reservations" data-es="Reservas">Reservations</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <small>© 2026 Seafood Mania Boil · 20% gratuity added to all parties · 90-min seating</small>
+      <div class="foot-soc">
+        <a href="https://instagram.com/seafoodmaniaboil" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://maps.google.com" aria-label="Maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        <a href="tel:+15166152197" aria-label="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);const sc=document.documentElement,max=sc.scrollHeight-sc.clientHeight;document.getElementById('prog').style.width=(window.scrollY/max*100)+'%'});
+document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+const LANG_KEY='sm_lang';
+document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.enOrig=el.innerHTML});
+function setLangHTML(l){document.body.classList.toggle('es',l==='es');document.querySelectorAll('[data-en]').forEach(el=>{if(l==='es'&&el.dataset.es)el.innerHTML=el.dataset.es;else if(el.dataset.enOrig)el.innerHTML=el.dataset.enOrig});document.documentElement.lang=l;document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));document.getElementById('lang').classList.toggle('es',l==='es');localStorage.setItem(LANG_KEY,l)}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLangHTML(b.dataset.lang)));
+setLangHTML(localStorage.getItem(LANG_KEY)||'en');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.stagger').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

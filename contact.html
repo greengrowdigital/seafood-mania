@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Visit &amp; Reserve — Seafood Mania · Oceanside, NY</title>
+<meta name="description" content="234 Merrick Rd, Oceanside, NY 11572. (516) 615-2197. Reservations for parties of 4 or more. Walk-ins welcome. Open Tue–Sun from 4pm."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,30..150,0..1&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1820'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='central' font-family='Bebas Neue, Impact, sans-serif' font-size='34' fill='%23ff5e4f' font-weight='700'%3ESM%3C/text%3E%3C/svg%3E"/>
+<style>
+:root{--bg:#0a1820;--bg-2:#112832;--bg-3:#1a3a45;--line:#1f3e4a;--paper:#f7eed8;--paper-2:#ede0c2;--chrome:#e8e0c8;--mute:#8a9aa5;--coral:#ff5e4f;--coral-deep:#c4392c;--aqua:#2dd4bf;--gold:#d9a441;--ink:#0a1820;--good:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--chrome);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:radial-gradient(1200px 600px at 12% -10%,rgba(255,94,79,.12),transparent 60%),radial-gradient(900px 500px at 92% 110%,rgba(45,212,191,.08),transparent 60%),var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+@media (max-width:680px){.wrap{padding:0 22px}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.4;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;backdrop-filter:blur(14px);background:rgba(10,24,32,.75);border-bottom:1px solid var(--line);transition:padding .3s}
+.nav.scrolled{padding:12px 0;background:rgba(10,24,32,.94)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--paper)}
+.brand-mark{width:44px;height:44px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;color:var(--bg);box-shadow:0 0 0 1px var(--bg-2),0 8px 24px -8px var(--coral)}
+.brand-text{display:flex;flex-direction:column;line-height:.92;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em}
+.brand-text .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:500;font-size:.72em;display:block;line-height:.85;margin-top:1px;letter-spacing:0}
+.brand-text small{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--mute);letter-spacing:.16em;margin-top:3px;text-transform:uppercase}
+.nav-links{display:flex;gap:30px;align-items:center;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.12em}
+.nav-links a{position:relative;padding:6px 0;color:var(--chrome);transition:color .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--paper)}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--coral);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-side{display:flex;align-items:center;gap:14px}
+.lang-toggle{display:flex;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:3px;position:relative;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:.12em}
+.lang-toggle button{padding:6px 12px;border-radius:999px;color:var(--mute);transition:color .3s;position:relative;z-index:2}
+.lang-toggle button.active{color:var(--bg)}
+.lang-toggle::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--coral);border-radius:999px;transition:transform .3s cubic-bezier(.2,.7,.2,1);z-index:1}
+.lang-toggle.es::before{transform:translateX(100%)}
+.nav-cta,.nav-links a.nav-cta{background:var(--coral);color:var(--bg) !important;padding:11px 18px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:all .3s}
+.nav-cta:hover{background:var(--paper);transform:translateY(-1px)}
+.nav-cta::after{display:none !important}
+.nav-toggle{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg-2);align-items:center;justify-content:center}
+.nav-toggle span{display:block;width:18px;height:1.5px;background:var(--paper);position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--paper)}
+.nav-toggle span::before{top:-5px}
+.nav-toggle span::after{top:5px}
+@media (max-width:1100px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line);align-items:flex-start}.nav-links.open{display:flex}.nav-toggle{display:inline-flex}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--coral);text-transform:uppercase}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--coral);border-radius:50%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:14px;transition:all .35s}
+.btn svg{width:14px;height:14px}
+.btn-primary{background:var(--coral);color:var(--bg)}
+.btn-primary:hover{background:var(--paper);transform:translateY(-2px)}
+.btn-line{border:1.5px solid var(--chrome);color:var(--chrome)}
+.btn-line:hover{background:var(--chrome);color:var(--bg)}
+
+/* HEAD */
+.head{padding:160px 0 60px;position:relative;z-index:2}
+.head-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+@media (max-width:900px){.head-grid{grid-template-columns:1fr;gap:40px}}
+.head h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,9vw,140px);line-height:.86;color:var(--paper);margin-top:24px}
+.head h1 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;font-size:.95em}
+.head .sub{font-family:'Fraunces',serif;font-size:20px;color:var(--chrome);max-width:520px;margin:24px 0 0;line-height:1.55;opacity:.85}
+
+.head-quick{margin-top:32px;display:flex;flex-direction:column;gap:12px}
+.quick{display:flex;align-items:center;gap:16px;padding:18px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;transition:border-color .3s,transform .3s}
+.quick:hover{border-color:var(--coral);transform:translateX(4px)}
+.quick-icon{width:44px;height:44px;border-radius:14px;background:rgba(255,94,79,.12);color:var(--coral);display:grid;place-items:center;flex-shrink:0}
+.quick-icon svg{width:20px;height:20px}
+.quick-info{flex:1}
+.quick-info .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.quick-info .v{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--paper);letter-spacing:.04em;line-height:1.05;margin-top:2px}
+.quick-arr{color:var(--coral);font-size:18px}
+
+.head-art{aspect-ratio:5/6;border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative}
+.head-art img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.head-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,24,32,.7))}
+.head-art-tag{position:absolute;left:24px;bottom:24px;display:flex;flex-direction:column;gap:4px}
+.head-art-tag .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--coral);text-transform:uppercase}
+.head-art-tag .v{font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--paper);letter-spacing:.04em}
+
+/* RESERVATION SECTION */
+.res{padding:100px 0;position:relative;z-index:2;border-top:1px solid var(--line);background:var(--bg-2)}
+.res-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:start}
+@media (max-width:1024px){.res-grid{grid-template-columns:1fr}}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,80px);line-height:.92;color:var(--paper)}
+.s-title .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+
+.form-card{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:24px}
+@media (max-width:680px){.form-card{padding:28px}}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.f-grid{grid-template-columns:1fr}}
+.f-field{display:flex;flex-direction:column;gap:6px}
+.f-field.full{grid-column:1/-1}
+.f-field label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+.f-field input,.f-field select,.f-field textarea{font-family:inherit;font-size:14px;padding:14px 16px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;color:var(--paper);transition:border-color .25s}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:var(--coral)}
+.f-field textarea{resize:vertical;min-height:80px}
+
+/* PARTY SIZE BUTTONS */
+.party{display:flex;gap:8px;flex-wrap:wrap}
+.party-btn{flex:1;min-width:50px;padding:14px 0;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--paper);letter-spacing:.04em;cursor:pointer;transition:all .3s}
+.party-btn:hover{border-color:var(--chrome)}
+.party-btn.active{background:var(--coral);color:var(--bg);border-color:var(--coral)}
+
+/* SUBMIT */
+.submit-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.submit-row .note{font-family:'Fraunces',serif;font-style:italic;color:var(--mute);font-size:13.5px;line-height:1.4;max-width:300px}
+.btn-submit{background:var(--coral);color:var(--bg);padding:16px 28px;border-radius:999px;font-family:'Bebas Neue',sans-serif;letter-spacing:.12em;font-size:15px;display:inline-flex;align-items:center;gap:10px;transition:all .3s}
+.btn-submit:hover{background:var(--paper);transform:translateY(-2px)}
+.btn-submit:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn-submit svg{width:14px;height:14px}
+
+/* SIDEBAR */
+.side{display:flex;flex-direction:column;gap:18px;position:sticky;top:100px}
+.side-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+.side-card h4{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--paper);letter-spacing:.06em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.side-card h4 svg{width:18px;height:18px;color:var(--coral)}
+.side-card p{font-size:13.5px;color:var(--chrome);opacity:.85;line-height:1.55}
+.side-card a{color:var(--coral)}
+.side-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--coral);text-transform:uppercase;margin-bottom:6px;display:block}
+
+.hrs-card{display:flex;flex-direction:column;gap:8px}
+.hrs-row{display:flex;justify-content:space-between;padding:6px 0;font-size:13px;border-bottom:1px dashed var(--line)}
+.hrs-row:last-child{border-bottom:none}
+.hrs-row .d{font-family:'Bebas Neue',sans-serif;color:var(--mute);letter-spacing:.08em}
+.hrs-row .t{color:var(--paper);font-weight:600}
+.hrs-row.closed .t{color:var(--coral);font-style:italic}
+.hrs-row.today{background:rgba(255,94,79,.08);margin:-2px -10px;padding:8px 10px;border-radius:8px;border-bottom:none}
+
+/* MAP */
+.map-band{padding:100px 0;position:relative;z-index:2;border-top:1px solid var(--line)}
+.map-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center}
+@media (max-width:900px){.map-grid{grid-template-columns:1fr}}
+.map-frame{aspect-ratio:16/12;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#1a3a45}
+.map-frame iframe{width:100%;height:100%;border:0;filter:invert(0.92) hue-rotate(180deg)}
+
+/* FAQ */
+.faq{padding:120px 0;position:relative;z-index:2;background:var(--bg-2);border-top:1px solid var(--line)}
+.faq-head{display:grid;grid-template-columns:1.3fr 1.7fr;gap:60px;align-items:end;margin-bottom:48px}
+@media (max-width:900px){.faq-head{grid-template-columns:1fr;gap:24px}}
+.s-lede{font-family:'Fraunces',serif;font-size:20px;line-height:1.5;color:var(--chrome);opacity:.85}
+.faq-list{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.faq-item{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:var(--coral)}
+.faq-q{width:100%;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;text-align:left;font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--paper);letter-spacing:.04em;line-height:1.3}
+.faq-q .ic{width:32px;height:32px;border-radius:50%;background:var(--bg-2);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0;position:relative;transition:background .3s,border-color .3s}
+.faq-q .ic::before,.faq-q .ic::after{content:"";position:absolute;width:12px;height:1.5px;background:var(--chrome);transition:all .3s}
+.faq-q .ic::after{transform:rotate(90deg)}
+.faq-item.open .faq-q .ic::after{transform:rotate(0)}
+.faq-item.open .faq-q .ic{background:var(--coral);border-color:var(--coral)}
+.faq-item.open .faq-q .ic::before,.faq-item.open .faq-q .ic::after{background:var(--bg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;padding:0 28px}
+.faq-item.open .faq-a{max-height:300px;padding:0 28px 24px}
+.faq-a p{font-family:'Fraunces',serif;font-size:16.5px;line-height:1.55;color:var(--chrome);opacity:.85}
+
+/* CONFIRM */
+.confirm{position:fixed;inset:0;background:rgba(10,24,32,.85);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+.confirm.show{display:flex;animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.confirm-card{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:48px;max-width:520px;text-align:center;position:relative;animation:popIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.confirm-icon{width:84px;height:84px;border-radius:50%;background:var(--good);color:var(--bg);display:grid;place-items:center;margin:0 auto 24px}
+.confirm-icon svg{width:40px;height:40px}
+.confirm-card h2{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--paper);letter-spacing:.04em;margin-bottom:10px}
+.confirm-card h2 .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400}
+.confirm-card .lead{font-family:'Fraunces',serif;font-size:17px;color:var(--chrome);line-height:1.45;opacity:.9}
+.confirm-eta{background:var(--bg);border-radius:14px;padding:18px;margin-top:24px;display:flex;justify-content:space-around;text-align:left;gap:14px;flex-wrap:wrap}
+.confirm-eta div{display:flex;flex-direction:column}
+.confirm-eta .k{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--mute);letter-spacing:.16em;text-transform:uppercase}
+.confirm-eta .v{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--paper);margin-top:4px}
+.confirm-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--coral);margin-top:18px;letter-spacing:.16em}
+.confirm-card .close{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.confirm-card .close::before,.confirm-card .close::after{content:"";position:absolute;width:14px;height:1.5px;background:var(--chrome)}
+.confirm-card .close::before{transform:rotate(45deg)}.confirm-card .close::after{transform:rotate(-45deg)}
+
+/* FOOTER */
+footer{background:#04101a;color:var(--chrome);padding:80px 0 36px;border-top:1px solid var(--line);position:relative;z-index:2}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:50px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--paper);letter-spacing:.04em;line-height:.92}
+.foot-brand .ed{font-family:'Fraunces',serif;font-style:italic;color:var(--coral);font-weight:400;display:block;font-size:.7em;line-height:.9;margin-top:2px}
+.foot-brand small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--mute);margin-top:12px;text-transform:uppercase}
+.foot-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--coral);margin-bottom:18px;text-transform:uppercase}
+.foot-h{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.14em;margin-bottom:18px;color:var(--coral)}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+footer ul a{font-size:14px;color:var(--mute);transition:color .25s}
+footer ul a:hover{color:var(--chrome)}
+.foot-bottom{padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.foot-bottom small{font-size:11.5px;color:var(--mute);font-family:'JetBrains Mono',monospace}
+.foot-soc{display:flex;gap:10px}
+.foot-soc a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .3s}
+.foot-soc a:hover{background:var(--coral);border-color:var(--coral);color:var(--bg)}
+.foot-soc svg{width:16px;height:16px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:translateY(0)}
+.scroll-prog{position:fixed;top:0;left:0;height:2px;background:var(--coral);width:0;z-index:60;transition:width .1s}
+</style>
+</head>
+<body>
+
+<div class="scroll-prog" id="prog"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap nav-row">
+    <a href="index.html" class="brand"><span class="brand-mark">SM</span><span class="brand-text">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY</small></span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" data-en="Home" data-es="Inicio">Home</a>
+      <a href="menu.html" data-en="Menu" data-es="Menú">Menu</a>
+      <a href="boil-builder.html" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</a>
+      <a href="events.html" data-en="Events" data-es="Eventos">Events</a>
+      <a href="contact.html" class="active" data-en="Visit" data-es="Visita">Visit</a>
+    </div>
+    <div class="nav-side">
+      <div class="lang-toggle" id="lang"><button data-lang="en" class="active">EN</button><button data-lang="es">ES</button></div>
+      <a href="tel:+15166152197" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-en="Call" data-es="Llamar">Call</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HEAD -->
+<header class="head">
+  <div class="wrap head-grid">
+    <div>
+      <span class="eyebrow reveal" data-en="Find us · Reserve" data-es="Encuéntranos · Reserva">Find us · Reserve</span>
+      <h1 class="reveal"><span data-en="234" data-es="234">234</span> <span class="ed">Merrick.</span></h1>
+      <p class="sub reveal" data-en="Walk in any night Tue–Sun from 4pm. For groups of 4 or more we strongly recommend a reservation — we run a 90-minute table so the line stays moving." data-es="Llega cualquier noche mar–dom desde las 4pm. Para grupos de 4+ recomendamos reservar — corremos mesas de 90 minutos para mover la fila.">Walk in any night Tue–Sun from 4pm. For groups of 4 or more we strongly recommend a reservation — we run a 90-minute table so the line stays moving.</p>
+
+      <div class="head-quick reveal">
+        <a href="tel:+15166152197" class="quick">
+          <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <div class="quick-info"><span class="k" data-en="Call directly" data-es="Llama directo">Call directly</span><span class="v">(516) 615-2197</span></div>
+          <span class="quick-arr">→</span>
+        </a>
+        <a href="https://maps.google.com/?q=234+Merrick+Rd+Oceanside+NY" target="_blank" rel="noopener" class="quick">
+          <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div class="quick-info"><span class="k" data-en="Directions" data-es="Direcciones">Directions</span><span class="v">234 Merrick Rd · Oceanside</span></div>
+          <span class="quick-arr">→</span>
+        </a>
+        <a href="https://instagram.com/seafoodmaniaboil" target="_blank" rel="noopener" class="quick">
+          <span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          <div class="quick-info"><span class="k">Instagram</span><span class="v">@seafoodmaniaboil</span></div>
+          <span class="quick-arr">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="head-art reveal">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=85" alt="The dining room"/>
+      <div class="head-art-tag"><span class="k" data-en="The dining room" data-es="El salón">The dining room</span><span class="v" data-en="Tue–Sun · 4pm – late" data-es="Mar–Dom · 4pm – tarde">Tue–Sun · 4pm – late</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- RESERVATION FORM -->
+<section class="res">
+  <div class="wrap">
+    <div class="res-grid">
+      <div>
+        <div style="margin-bottom:32px" class="reveal">
+          <span class="eyebrow" data-en="Reserve" data-es="Reserva">Reserve</span>
+          <h2 class="s-title" style="margin-top:18px"><span data-en="Lock the" data-es="Aparta la">Lock the</span> <span class="ed" data-en="table." data-es="mesa.">table.</span></h2>
+          <p style="font-family:'Fraunces',serif;font-size:18px;color:var(--chrome);opacity:.85;margin-top:18px" data-en="We accept reservations for parties of 4 or more, up to 14 days out. Same-day reservations only by phone." data-es="Aceptamos reservas para 4+ personas, hasta 14 días en adelante. Mismo día solo por teléfono.">We accept reservations for parties of 4 or more, up to 14 days out. Same-day reservations only by phone.</p>
+        </div>
+
+        <div class="form-card">
+          <div>
+            <label style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase" data-en="Party size" data-es="Tamaño del grupo">Party size</label>
+            <div class="party" id="party" style="margin-top:10px">
+              <button class="party-btn" data-n="4">4</button>
+              <button class="party-btn" data-n="5">5</button>
+              <button class="party-btn" data-n="6">6</button>
+              <button class="party-btn" data-n="8">8</button>
+              <button class="party-btn" data-n="10">10</button>
+              <button class="party-btn" data-n="12">12+</button>
+            </div>
+          </div>
+          <div class="f-grid">
+            <div class="f-field"><label data-en="Date" data-es="Fecha">Date</label><input type="date" id="rDate"/></div>
+            <div class="f-field"><label data-en="Time" data-es="Hora">Time</label>
+              <select id="rTime"><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option><option>10:00 PM</option></select>
+            </div>
+            <div class="f-field"><label data-en="First name" data-es="Nombre">First name</label><input type="text" id="fName" placeholder="Yasmin"/></div>
+            <div class="f-field"><label data-en="Last name" data-es="Apellido">Last name</label><input type="text" id="lName" placeholder="Lee"/></div>
+            <div class="f-field"><label data-en="Phone" data-es="Teléfono">Phone</label><input type="tel" id="phone" placeholder="(516) 555-0144"/></div>
+            <div class="f-field"><label data-en="Email" data-es="Email">Email</label><input type="email" id="email" placeholder="you@email.com"/></div>
+            <div class="f-field full"><label data-en="Notes (occasion, dietary, seating)" data-es="Notas (ocasión, dieta, mesa)">Notes (occasion, dietary, seating)</label><textarea id="notes" rows="3" placeholder="Birthday for my mom, no shellfish allergies, prefer a booth..."></textarea></div>
+          </div>
+          <div class="submit-row">
+            <p class="note" data-en="20% gratuity added at the table. 90-min seating. We respond within 48hrs · Tue–Fri 12–5pm." data-es="20% propina en la mesa. 90 min de mesa. Respondemos en 48hrs · Mar–Vie 12–5pm.">20% gratuity added at the table. 90-min seating. We respond within 48hrs · Tue–Fri 12–5pm.</p>
+            <button class="btn-submit" id="rSubmit" disabled><span data-en="Request reservation" data-es="Solicitar reserva">Request reservation</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="side-card">
+          <span class="side-tag" data-en="Hours" data-es="Horario">Hours</span>
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> <span data-en="This week" data-es="Esta semana">This week</span></h4>
+          <div class="hrs-card" style="margin-top:14px">
+            <div class="hrs-row closed"><span class="d" data-en="MON" data-es="LUN">MON</span><span class="t" data-en="Closed" data-es="Cerrado">Closed</span></div>
+            <div class="hrs-row"><span class="d" data-en="TUE" data-es="MAR">TUE</span><span class="t">4PM – 11PM</span></div>
+            <div class="hrs-row"><span class="d" data-en="WED" data-es="MIÉ">WED</span><span class="t">4PM – 11PM</span></div>
+            <div class="hrs-row today"><span class="d" data-en="THU · TODAY" data-es="JUE · HOY">THU · TODAY</span><span class="t">4PM – 11PM</span></div>
+            <div class="hrs-row"><span class="d" data-en="FRI" data-es="VIE">FRI</span><span class="t">4PM – 1AM</span></div>
+            <div class="hrs-row"><span class="d" data-en="SAT" data-es="SÁB">SAT</span><span class="t">4PM – 1AM</span></div>
+            <div class="hrs-row"><span class="d" data-en="SUN BRUNCH" data-es="DOM BRUNCH">SUN BRUNCH</span><span class="t">12PM – 4PM</span></div>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <span class="side-tag" data-en="Parties of 14+" data-es="Grupos de 14+">Parties of 14+</span>
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg> <span data-en="Private events" data-es="Eventos privados">Private events</span></h4>
+          <p style="margin-top:6px" data-en="We host birthdays, bachelorettes, work nights and full buyouts. Email events@seafoodmaniaboil.com for the private menu." data-es="Hosteamos cumpleaños, bachelorettes, work nights y buyouts completos. Email a events@seafoodmaniaboil.com para el menú privado.">We host birthdays, bachelorettes, work nights and full buyouts. Email events@seafoodmaniaboil.com for the private menu.</p>
+          <a href="mailto:events@seafoodmaniaboil.com" class="btn btn-line" style="margin-top:18px;font-size:13px;padding:12px 18px;width:100%;justify-content:center" data-en="Email events" data-es="Email eventos">Email events</a>
+        </div>
+
+        <div class="side-card">
+          <span class="side-tag" data-en="The fine print" data-es="Lo importante">The fine print</span>
+          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> <span data-en="Heads up" data-es="Aviso">Heads up</span></h4>
+          <p style="margin-top:6px" data-en="20% gratuity added to all parties. 90-min seating. Boils non-refundable — ask to try the sauces first. Some specials are dine-in only." data-es="20% propina a todas las mesas. 90 min de mesa. Boils no reembolsables — pide probar las salsas antes. Algunos specials son solo dine-in.">20% gratuity added to all parties. 90-min seating. Boils non-refundable — ask to try the sauces first. Some specials are dine-in only.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-band">
+  <div class="wrap map-grid">
+    <div>
+      <span class="eyebrow reveal" data-en="Find us" data-es="Encuéntranos">Find us</span>
+      <h2 class="s-title reveal" style="margin-top:18px"><span data-en="On" data-es="En">On</span> <span class="ed" data-en="the strip." data-es="el strip.">the strip.</span></h2>
+      <p class="reveal" style="font-family:'Fraunces',serif;font-size:18px;color:var(--chrome);opacity:.85;margin-top:18px;line-height:1.55" data-en="In the middle of Oceanside's Merrick Road strip — between Atlantic Ave and Foxhurst Rd. Free street parking after 6pm. Two blocks from the LIRR Oceanside station." data-es="En medio del strip de Merrick Road en Oceanside — entre Atlantic Ave y Foxhurst Rd. Estacionamiento gratis en la calle después de las 6pm. A dos cuadras de la estación LIRR Oceanside.">In the middle of Oceanside's Merrick Road strip — between Atlantic Ave and Foxhurst Rd. Free street parking after 6pm. Two blocks from the LIRR Oceanside station.</p>
+    </div>
+    <div class="map-frame reveal">
+      <iframe src="https://www.google.com/maps?q=234+Merrick+Rd+Oceanside+NY+11572&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Seafood Mania Map"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="faq-head">
+      <div class="reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="s-title"><span data-en="Quick" data-es="Respuestas">Quick</span> <span class="ed" data-en="answers." data-es="rápidas.">answers.</span></h2>
+      </div>
+      <p class="s-lede reveal" data-en="Things people ask before they walk in. If you don't see yours — call us." data-es="Cosas que preguntan antes de entrar. Si no ves la tuya — llámanos.">Things people ask before they walk in. If you don't see yours — call us.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q"><span data-en="Do I need a reservation?" data-es="¿Necesito reserva?">Do I need a reservation?</span><span class="ic"></span></button>
+        <div class="faq-a"><p data-en="Walk-ins welcome any night. For parties of 4 or more, we strongly recommend booking ahead — same-day by phone, 14 days out via the form. Saturday peak (8–11pm) books out fastest." data-es="Walk-ins bienvenidos cualquier noche. Para grupos de 4+, recomendamos reservar — mismo día por teléfono, hasta 14 días con el formulario. El pico del sábado (8–11pm) es lo que más se llena.">Walk-ins welcome any night. For parties of 4 or more, we strongly recommend booking ahead — same-day by phone, 14 days out via the form. Saturday peak (8–11pm) books out fastest.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span data-en="Is gratuity included?" data-es="¿La propina está incluida?">Is gratuity included?</span><span class="ic"></span></button>
+        <div class="faq-a"><p data-en="Yes — 20% gratuity is automatically added to every party. It goes to the kitchen and the floor. No need to do math at the table." data-es="Sí — 20% se agrega automáticamente a cada mesa. Va para cocina y servicio. No tienes que hacer cuentas en la mesa.">Yes — 20% gratuity is automatically added to every party. It goes to the kitchen and the floor. No need to do math at the table.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span data-en="How does the 90-minute seating work?" data-es="¿Cómo funcionan los 90 minutos de mesa?">How does the 90-minute seating work?</span><span class="ic"></span></button>
+        <div class="faq-a"><p data-en="Tables turn every 90 minutes so the line keeps moving. You won't be rushed mid-meal — but if you want a longer hangout, the bar stays open and the DJ is always in the room." data-es="Las mesas rotan cada 90 minutos para mover la fila. No te apuramos a media comida — pero si quieres quedarte más tiempo, el bar está abierto y el DJ siempre está en el salón.">Tables turn every 90 minutes so the line keeps moving. You won't be rushed mid-meal — but if you want a longer hangout, the bar stays open and the DJ is always in the room.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span data-en="Are the boils non-refundable?" data-es="¿Los boils son no reembolsables?">Are the boils non-refundable?</span><span class="ic"></span></button>
+        <div class="faq-a"><p data-en="Yes — boils are non-refundable once ordered. We'll always offer you the three sauces to try first. If you're not sure about the spice level, start with Medium." data-es="Sí — los boils no son reembolsables una vez ordenados. Te ofrecemos probar las tres salsas primero. Si no estás seguro del picante, empieza con Medium.">Yes — boils are non-refundable once ordered. We'll always offer you the three sauces to try first. If you're not sure about the spice level, start with Medium.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span data-en="Do you take kids?" data-es="¿Aceptan niños?">Do you take kids?</span><span class="ic"></span></button>
+        <div class="faq-a"><p data-en="Yes through 9pm. AYCE Friday has kids pricing ($30 for 8–11, $15 for 3–7). After 9pm the room shifts to night-out mode with DJs — 21+ only at the bar." data-es="Sí hasta las 9pm. El AYCE del viernes tiene precio para niños ($30 para 8–11, $15 para 3–7). Después de las 9pm el salón se vuelve noche con DJ — 21+ solo en la barra.">Yes through 9pm. AYCE Friday has kids pricing ($30 for 8–11, $15 for 3–7). After 9pm the room shifts to night-out mode with DJs — 21+ only at the bar.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span data-en="Where do I park?" data-es="¿Dónde estaciono?">Where do I park?</span><span class="ic"></span></button>
+        <div class="faq-a"><p data-en="Metered on Merrick Road until 6pm — free after. Side streets (Atlantic, Foxhurst, Pearl) are residential but unrestricted in the evenings. Two blocks from the LIRR Oceanside station." data-es="Parquímetro en Merrick Road hasta las 6pm — gratis después. Las calles laterales (Atlantic, Foxhurst, Pearl) son residenciales pero sin restricción en la noche. A dos cuadras de la estación LIRR Oceanside.">Metered on Merrick Road until 6pm — free after. Side streets (Atlantic, Foxhurst, Pearl) are residential but unrestricted in the evenings. Two blocks from the LIRR Oceanside station.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q"><span data-en="Are there gluten-free or non-shellfish options?" data-es="¿Hay opciones gluten-free o sin mariscos?">Are there gluten-free or non-shellfish options?</span><span class="ic"></span></button>
+        <div class="faq-a"><p data-en="Yes. The salad menu, grilled chicken skewers, and most of the cocktail list are gluten-free. The Mania salad without shellfish works for non-seafood diners. Tell us in your reservation notes and we'll prep the kitchen." data-es="Sí. El menú de ensaladas, los pinchos de pollo a la parrilla, y casi toda la lista de cocteles son gluten-free. La Mania salad sin mariscos funciona para no-seafood. Avísanos en las notas de tu reserva y preparamos cocina.">Yes. The salad menu, grilled chicken skewers, and most of the cocktail list are gluten-free. The Mania salad without shellfish works for non-seafood diners. Tell us in your reservation notes and we'll prep the kitchen.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIRM -->
+<div class="confirm" id="confirm">
+  <div class="confirm-card">
+    <button class="close" id="closeConfirm" aria-label="Close"></button>
+    <div class="confirm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+    <h2><span data-en="Request" data-es="Solicitud">Request</span> <span class="ed" data-en="received." data-es="recibida.">received.</span></h2>
+    <p class="lead" id="confLead" data-en="Thanks Yasmin — we'll confirm by text or call within 48 hours, Tue–Fri between 12 and 5pm." data-es="Gracias Yasmin — confirmamos por SMS o llamada en 48 horas, mar–vie entre 12 y 5pm.">Thanks Yasmin — we'll confirm by text or call within 48 hours, Tue–Fri between 12 and 5pm.</p>
+    <div class="confirm-eta">
+      <div><span class="k" data-en="Party" data-es="Grupo">Party</span><span class="v" id="confParty">6</span></div>
+      <div><span class="k" data-en="When" data-es="Cuándo">When</span><span class="v" id="confWhen">Fri · 8:00 PM</span></div>
+    </div>
+    <div class="confirm-num" id="confNum">REQ · SMR-0000</div>
+    <p style="font-size:12px;color:var(--mute);font-style:italic;margin-top:18px" data-en="Demo request. Real reservations only via phone at (516) 615-2197." data-es="Solicitud demo. Las reservas reales solo por teléfono al (516) 615-2197.">Demo request. Real reservations only via phone at (516) 615-2197.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-tag" data-en="Seafood · Brunch · Beats" data-es="Mariscos · Brunch · Beats">Seafood · Brunch · Beats</span>
+        <div class="foot-brand">SEAFOOD<span class="ed">Mania.</span><small>OCEANSIDE · NY · EST 2021</small></div>
+      </div>
+      <div><h4 class="foot-h" data-en="Visit" data-es="Visita">Visit</h4><ul><li>234 Merrick Rd</li><li>Oceanside, NY 11572</li><li><a href="tel:+15166152197">(516) 615-2197</a></li><li><a href="https://instagram.com/seafoodmaniaboil" target="_blank" rel="noopener">@seafoodmaniaboil</a></li></ul></div>
+      <div><h4 class="foot-h" data-en="Hours" data-es="Horario">Hours</h4><ul><li data-en="Mon · Closed" data-es="Lun · Cerrado">Mon · Closed</li><li data-en="Tue–Thu · 4pm – 11pm" data-es="Mar–Jue · 4pm – 11pm">Tue–Thu · 4pm – 11pm</li><li data-en="Fri–Sat · 4pm – 1am" data-es="Vie–Sáb · 4pm – 1am">Fri–Sat · 4pm – 1am</li><li data-en="Sun Brunch · 12pm – 4pm" data-es="Dom Brunch · 12pm – 4pm">Sun Brunch · 12pm – 4pm</li></ul></div>
+      <div><h4 class="foot-h" data-en="Explore" data-es="Explorar">Explore</h4><ul><li><a href="menu.html" data-en="Full Menu" data-es="Menú">Full Menu</a></li><li><a href="boil-builder.html" data-en="Build a Boil" data-es="Arma tu Boil">Build a Boil</a></li><li><a href="events.html" data-en="Events" data-es="Eventos">Events</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <small>© 2026 Seafood Mania Boil · 20% gratuity added to all parties · 90-min seating</small>
+      <div class="foot-soc">
+        <a href="https://instagram.com/seafoodmaniaboil" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://maps.google.com" aria-label="Maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a>
+        <a href="tel:+15166152197" aria-label="Phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40);const sc=document.documentElement,max=sc.scrollHeight-sc.clientHeight;document.getElementById('prog').style.width=(window.scrollY/max*100)+'%'});
+document.getElementById('navToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+
+const LANG_KEY='sm_lang';
+document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.enOrig=el.innerHTML});
+function setLangHTML(l){document.body.classList.toggle('es',l==='es');document.querySelectorAll('[data-en]').forEach(el=>{if(l==='es'&&el.dataset.es)el.innerHTML=el.dataset.es;else if(el.dataset.enOrig)el.innerHTML=el.dataset.enOrig});document.documentElement.lang=l;document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));document.getElementById('lang').classList.toggle('es',l==='es');localStorage.setItem(LANG_KEY,l)}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLangHTML(b.dataset.lang)));
+setLangHTML(localStorage.getItem(LANG_KEY)||'en');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// FAQ
+document.querySelectorAll('.faq-item').forEach(it=>{it.querySelector('.faq-q').addEventListener('click',()=>it.classList.toggle('open'))});
+
+// Party size
+let party=null;
+document.querySelectorAll('.party-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.party-btn').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  party=b.dataset.n;
+  validate();
+}));
+
+// Default date
+const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+document.getElementById('rDate').valueAsDate=tomorrow;
+document.getElementById('rDate').min=new Date().toISOString().split('T')[0];
+
+['fName','phone','rDate'].forEach(id=>document.getElementById(id).addEventListener('input',validate));
+function validate(){
+  const ok=party&&document.getElementById('fName').value.trim()&&document.getElementById('phone').value.trim()&&document.getElementById('rDate').value;
+  document.getElementById('rSubmit').disabled=!ok;
+}
+
+document.getElementById('rSubmit').addEventListener('click',()=>{
+  const fn=document.getElementById('fName').value.trim()||'friend';
+  const date=new Date(document.getElementById('rDate').value+'T00:00:00');
+  const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][date.getDay()];
+  const t=document.getElementById('rTime').value;
+  document.getElementById('confParty').textContent=party;
+  document.getElementById('confWhen').textContent=`${dn} · ${t}`;
+  const lead=document.getElementById('confLead');
+  lead.dataset.en=`Thanks ${fn} — we'll confirm by text or call within 48 hours, Tue–Fri between 12 and 5pm.`;
+  lead.dataset.es=`Gracias ${fn} — confirmamos por SMS o llamada en 48 horas, mar–vie entre 12 y 5pm.`;
+  lead.innerHTML=document.body.classList.contains('es')?lead.dataset.es:lead.dataset.en;
+  document.getElementById('confNum').textContent='REQ · SMR-'+String(Math.floor(Math.random()*9000)+1000);
+  document.getElementById('confirm').classList.add('show');
+});
+document.getElementById('closeConfirm').addEventListener('click',()=>document.getElementById('confirm').classList.remove('show'));
+document.getElementById('confirm').addEventListener('click',e=>{if(e.target.id==='confirm')e.currentTarget.classList.remove('show')});
+</script>
+</body>
+</html>
